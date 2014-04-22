@@ -88,3 +88,43 @@ Every time you try to switch between fields (Files), the reviewed thresholds are
 	Reading data file: /Users/gauthamnair/rajlabExample/data002.mat
 	Saving data file: /Users/gauthamnair/rajlabExample/data002.mat
 ```
+
+Quit the threshold review GUI by closing all its open windows.
+
+# Extracting summarized data to a text file
+
+Usually we want to figure out the distribution of RNA counts of our segmented regions or ask if there is some kind of correlation between the RNA counts of one gene and that of another. To do this, we usually export summarized data to a text file and open that in a program that is good for analyzing tabular data ([R](http://www.r-project.org) is an excellent choice).
+
+Launch the data extractor:
+```
+#!matlab
+>> dataExractor = improc2.launchDataExtractor;
+```
+
+Specify that the number of RNA spots in channels cy, alexa, tmr should be extracted and put into columns
+named cy.RNACounts, alexa.RNACounts, tmr.RNACounts respectively:
+```
+#!matlab
+>> dataExtractor.extractFromProcessorData('cy.RNACounts', @getNumSpots, 'cy')
+>> dataExtractor.extractFromProcessorData('alexa.RNACounts', @getNumSpots, 'alexa')
+>> dataExtractor.extractFromProcessorData('tmr.RNACounts', @getNumSpots, 'tmr')
+```
+
+Extract the data to a comma separted file "example.csv" in your working directory:
+```
+#!matlab
+>> dataExtractor.extractAllToCSVFile('example.csv')
+```
+
+You can then examine the file you just created. Here we're examining it in a terminal window:
+```
+$ cat ~/rajlabExample/example.csv
+objArrayNum,objNum,isGood,cy.RNACounts,alexa.RNACounts,tmr.RNACounts
+1,1,true,132,274,254
+1,2,true,170,123,227
+1,3,true,92,168,125
+2,1,true,68,174,119
+2,2,true,99,216,162
+```
+
+This concludes this worked example.
