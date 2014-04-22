@@ -1,5 +1,6 @@
-
 This repository contains some of the image processing tools we use in the [Raj Lab](http://rajlab.seas.upenn.edu) primarily to analyze single molecule RNA-FISH data. 
+
+[Installation Instructions](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Installation)
 
 # Installation
 
@@ -53,4 +54,3 @@ Or a more formal set of tests by running:
 >> improc2.testSuite; dentist.testSuite
 ```
 This will take several minutes to run and will output a lot of text to your console. No reason to be alarmed unless the tests stop and give an error message.
-
