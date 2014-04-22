@@ -78,7 +78,7 @@ Automated image processing is a useful first step, but we almost always go back,
 
 >> improc2.launchThresholdGUI;
 ```
-Adjust the spot detection threshold by clicking on the graph. Switch between segmented regions using the Prev and Next buttons, and between RNA-FISH channels using the popup menu. Left, right, double clicking or draggin on the image to zoom in, out, all the way out, or to rectangle, respectively.
+Adjust the spot detection threshold by clicking on the graph. Switch between segmented regions using the Prev and Next buttons, and between RNA-FISH channels using the popup menu. Left, right, double clicking or drag in  the image to zoom in, out, all the way out, or to rectangle, respectively.
 
 Every time you try to switch between fields (Files), the reviewed thresholds are saved to disk. That means that when you reach the last segmented region and are satisfied, click "Next" even though there is no next file, just to ensure that your changes are saved. If you are unsure, look at the output in the command window as you work. It should look something like this once you've navigated to the end and clicked 'Next'
 ```
