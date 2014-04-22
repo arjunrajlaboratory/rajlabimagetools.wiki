@@ -2,57 +2,31 @@ This repository contains some of the image processing tools we use in the [Raj L
 
 # Getting Started
 
-Follow the link to get step by step [installation instructions](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Installation). We also have written out a  [worked example using included data](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Installation)
+We have written out step by step [installation instructions](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Installation) and a [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) using data bundled with the installation.
 
-# Installation
+# License
 
-## Software Requirements
+We have not figured this out yet. Please assume for now no right to distribute copies or modifications of this software. Point them here instead.
 
-This software runs in Matlab. It is known to work in R2013a and later, and on both Windows and Macs. To install the repository you must also have a working installation of [Mercurial](http://mercurial.selenic.com).
+# Contributors
 
-## Step by step install
+The image tools have been an effort in the Rajlab since even before it formally existed. 
 
-Choose a directory where you would like the software to live. On a Mac, this will often be:
-```
-~/Documents/MATLAB/
-```
+People who have made major contributions (thousands of lines of code) to past and present versions of the code:
 
-Change directory to the directory you have chosen.
-```
-$ cd ~/Documents/MATLAB/
-```
+* Arjun Raj
 
-And run the following to install
-```
-$ hg clone https://bitbucket.org/arjunrajlaboratory/rajlabimagetools
-```
-Don't worry if this takes some time. It will complete in about a minute or so. The software installs itself as a subdirectory.
-```
-$ ls
-rajlabimagetools
-```
-Now we need to add the software to your Matlab path. Launch Matlab however you usually do. Then from the command window run:
-```
-#!matlab
+* Marshall Levesque
 
->> addpath ~/Documents/MATLAB/rajlabimagetools/
->> savepath
-```
-This permanently adds rajlabimagetools to your matlab path. 
+* Gautham Nair
 
-## Testing your installation
+* Matthew MacLean
 
-You can do a quick test of the installation by running:
+# Code from external sources:
 
+The handy function dlmcell.m written by Roland Pfister is included here but was originally obtained from the matlab file exchange at:
 ```
-#!matlab
+#!html
 
->> improc2.launchThresholdGUI_test
+http://www.mathworks.com/matlabcentral/fileexchange/25387-write-cell-array-to-text-file/content/dlmcell.m
 ```
-
-Or a more formal set of tests by running:
-```
-#!matlab
->> improc2.testSuite; dentist.testSuite
-```
-This will take several minutes to run and will output a lot of text to your console. No reason to be alarmed unless the tests stop and give an error message.
