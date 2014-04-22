@@ -1,6 +1,8 @@
 This repository contains some of the image processing tools we use in the [Raj Lab](http://rajlab.seas.upenn.edu) primarily to analyze single molecule RNA-FISH data. 
 
-[Installation Instructions](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Installation)
+# Getting Started
+
+Follow the link to get step by step [installation instructions](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Installation). We also have written out a  [worked example using included data](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Installation)
 
 # Installation
 
