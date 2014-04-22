@@ -41,3 +41,38 @@ alexa001.tiff cy001.tiff    dapi001.tiff  data001.mat   tmr001.tiff   trans001.t
 alexa002.tiff cy002.tiff    dapi002.tiff  data002.mat   tmr002.tiff   trans002.tiff
 ```
 In this case the new files are data001.mat and data002.mat.
+
+# Automated image processing
+
+Switching back to your Matlab window, run:
+```
+#!matlab
+
+>> improc2.processImageObjects
+```
+
+which will immediately prompt you as follows:
+```
+#!matlab
+
+	Reading data file: /Users/gauthamnair/rajlabExample/data001.mat
+* If run will create processed data as follows:
+	Channel 	 Processor Data Class
+	alexa:	 improc2.procs.aTrousRegionalMaxProcData
+	cy:	 improc2.procs.aTrousRegionalMaxProcData
+	dapi:	 improc2.procs.DapiProcData
+	tmr:	 improc2.procs.aTrousRegionalMaxProcData
+	trans:	 improc2.procs.TransProcData
+*!* Run as described above? (y/n) 
+```
+Type y and press enter. The program will spew out a bunch of text onto your command window as it processes each region you segmented for each channel and stores the results to disk.
+
+# Manual review and adjustment of detection thresholds
+
+Automated image processing is a useful first step, but we almost always go back, review and adjust the thresholds used to differentiate single molecule RNA-FISH spots from background. Launch the threshold review GUI:
+
+```
+#!matlab
+
+
+```
