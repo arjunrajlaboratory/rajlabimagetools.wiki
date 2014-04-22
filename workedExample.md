@@ -1,3 +1,5 @@
+A worked example of typical use using only data that is bundled together with the software.
+
 # Setup
 
 First make a directory to store the images and results of the analysis. Here we are making a directory in the user's home directory called rajlabExample:
