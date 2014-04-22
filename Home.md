@@ -1,42 +1,56 @@
-# Rajlab Image Tools
 
-Welcome to your wiki! This is the default page we've installed for your convenience. Go ahead and edit it.
+This repository contains some of the image processing tools we use in the [Raj Lab](http://rajlab.seas.upenn.edu) primarily to analyze single molecule RNA-FISH data. 
 
-## Wiki features
+# Installation
 
-This wiki uses the [Markdown](http://daringfireball.net/projects/markdown/) syntax.
+## Software Requirements
 
-The wiki itself is actually a mercurial repository, which means you can clone it, edit it locally/offline, add images or any other file type, and push it back to us. It will be live immediately.
+This software runs in Matlab. It is known to work in R2013a and later, and on both Windows and Macs. To install the repository you must also have a working installation of [Mercurial](http://mercurial.selenic.com).
 
-Go ahead and try:
+## Step by step install
 
+Choose a directory where you would like the software to live. On a Mac, this will often be:
 ```
-$ hg clone https://arjunrajlaboratory@bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki
-```
-
-Wiki pages are normal files, with the .md extension. You can edit them locally, as well as creating new ones.
-
-## Syntax highlighting
-
-
-You can also highlight snippets of text (we use the excellent [Pygments][] library).
-
-[Pygments]: http://www.pygments.org/
-
-
-Here's an example of some Python code:
-
-```
-#!python
-
-def wiki_rocks(text):
-    formatter = lambda t: "funky"+t
-    return formatter(text)
+~/Documents/MATLAB/
 ```
 
+Change directory to the directory you have chosen.
+```
+$ cd ~/Documents/MATLAB/
+```
 
-You can check out the source of this page to see how that's done, and make sure to bookmark [the vast library of Pygment lexers][lexers], we accept the 'short name' or the 'mimetype' of anything in there.
-[lexers]: http://pygments.org/docs/lexers/
+And run the following to install
+```
+$ hg clone https://bitbucket.org/arjunrajlaboratory/rajlabimagetools
+```
+Don't worry if this takes some time. It will complete in about a minute or so. The software installs itself as a subdirectory.
+```
+$ ls
+rajlabimagetools
+```
+Now we need to add the software to your Matlab path. Launch Matlab however you usually do. Then from the command window run:
+```
+#!matlab
 
+>> addpath ~/Documents/MATLAB/rajlabimagetools/
+>> savepath
+```
+This permanently adds rajlabimagetools to your matlab path. 
 
-Have fun!
+## Testing your installation
+
+You can do a quick test of the installation by running:
+
+```
+#!matlab
+
+>> improc2.launchThresholdGUI_test
+```
+
+Or a more formal set of tests by running:
+```
+#!matlab
+>> improc2.testSuite; dentist.testSuite
+```
+This will take several minutes to run and will output a lot of text to your console. No reason to be alarmed unless the tests stop and give an error message.
+
