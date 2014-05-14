@@ -42,36 +42,36 @@ $ ls ~/rajlabExample/
 alexa001.tiff cy001.tiff    dapi001.tiff  data001.mat   tmr001.tiff   trans001.tiff
 alexa002.tiff cy002.tiff    dapi002.tiff  data002.mat   tmr002.tiff   trans002.tiff
 ```
-In this case the new files are data001.mat and data002.mat.
+In this case the new files are data001.mat and data002.mat. Going back to Matlab, you can see a tree view of the data structure that you've created by running:
+```
+#!matlab
+
+>> improc2.viewImageObjectDataGraph();
+```
+
+![baseImObj.png](https://bitbucket.org/repo/gRe7Bo/images/3398854253-baseImObj.png)
 
 # Automated image processing
 
-Switching back to your Matlab window, run:
+From Matlab, run:
 ```
 #!matlab
 
->> improc2.processImageObjects
+>> improc2.processImageObjects();
 ```
-
-which will immediately prompt you as follows:
+The program will spew out a bunch of text onto your command window as it processes each region you segmented for each channel and stores the results to disk. View the updated data structure by running:
 ```
 #!matlab
 
-	Reading data file: /Users/gauthamnair/rajlabExample/data001.mat
-* If run will create processed data as follows:
-	Channel 	 Processor Data Class
-	alexa:	 improc2.procs.aTrousRegionalMaxProcData
-	cy:	 improc2.procs.aTrousRegionalMaxProcData
-	dapi:	 improc2.procs.DapiProcData
-	tmr:	 improc2.procs.aTrousRegionalMaxProcData
-	trans:	 improc2.procs.TransProcData
-*!* Run as described above? (y/n) 
+>> improc2.viewImageObjectDataGraph();
 ```
-Type y and press enter. The program will spew out a bunch of text onto your command window as it processes each region you segmented for each channel and stores the results to disk.
+![processedImObj.png](https://bitbucket.org/repo/gRe7Bo/images/2806681091-processedImObj.png)
+
+The black borders around the ":Spots" and "Proc" data nodes indicate that they are processed. The red borders around the ":threshQC" nodes implies that they need an update. These nodes contain data resulting from human inspection of thresholds, which is next.
 
 # Manual review and adjustment of detection thresholds
 
-Automated image processing is a useful first step, but we almost always go back, review and adjust the thresholds used to differentiate single molecule RNA-FISH spots from background. Launch the threshold review GUI:
+Automated image processing is a useful first step, but we almost always manually review and adjust the thresholds used to differentiate single molecule RNA-FISH spots from background. Launch the threshold review GUI:
 
 ```
 #!matlab
@@ -92,6 +92,14 @@ Every time you try to switch between fields (Files), the reviewed thresholds are
 ```
 
 Quit the threshold review GUI by closing all its open windows.
+If you view the data graph now, you should see that the threshQC nodes are black, indicating that you've reviewed those thresholds:
+```
+#!matlab
+
+>> improc2.viewImageObjectDataGraph();
+```
+![reviewedImObj.png](https://bitbucket.org/repo/gRe7Bo/images/4211055843-reviewedImObj.png)
+
 
 # Extracting summarized data to a text file
 
