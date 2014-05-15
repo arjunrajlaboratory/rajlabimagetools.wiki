@@ -4,6 +4,14 @@ This repository contains some of the image processing tools we use in the [Raj L
 
 We have written out step by step [installation instructions](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Installation) and a [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) using data bundled with the installation.
 
+# Getting the latest version
+
+Once you've installed rajlabimagetools, to get the latest version, navigate to your installation directory in the terminal and run:
+
+```
+$ hg pull https://bitbucket.org/arjunrajlaboratory/rajlabimagetools
+$ hg update
+```
 # Compatibility
 
 If you created image objects with the version of rajlabimagetools existing prior to May 15th, 2014, they used a different underlying data structure. Go to the [compatibility repository](https://bitbucket.org/arjunrajlaboratory/imagetoolscompatibility/wiki/Home) and follow the instructions to convert any saved data that uses the older image object.
