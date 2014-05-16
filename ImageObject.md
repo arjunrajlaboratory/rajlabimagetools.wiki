@@ -16,7 +16,9 @@ The most important part of the data structure is a [directed acyclic graph](http
 
 ![untitled.png](https://bitbucket.org/repo/gRe7Bo/images/3449611553-untitled.png)
 
-If you followed the [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample), you saw how to produce this kind of graph. 
+If you followed the [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample), you saw how to produce this kind of graph, but for a simpler example.
+
+The graph represents the following story: We segmented an ROI corresponding to a cell and stored the definition of that ROI in the ImageObject node. We have raw images available in three channels: "cy", "tmr", and "dapi". We ran image processing to estimate the location of the cell nucleus based on the "dapi" nuclear stain image and stored that data in the node "nuclearMask." We ran computer image processing on the "cy" and "tmr" channel images to determine the location and number of single RNA spots and stored that data in nodes "cy:Spots" and "tmr:Spots." We then used computer processing to assess the extent to which the cy-channel RNA spots are spatially close to the tmr-channel RNA spots, stored in the "colocalization" node. Lastly, since automatic RNA detection is occasionally imperfect, we would like to be able to manually inspect the RNA detection and say whether the algorithm did a good job or not. This is a purely manual task, and the results are stored in the "cy:threshQC" and "tmr:threshQC" nodes.
 
 Each node in the graph contains the following:
 
@@ -26,8 +28,16 @@ Each node in the graph contains the following:
 
 3. a piece of *data*
 
-There are three possible types of data that can be stored in a node:
+There are three types of data that can be contained in a node:
 
 1. Image Object Base Data. It contains information that defines the ROI in the field of view that the data structure pertains to. Used only in the root node: "imageObject"
 
-2. Image Stack Containers. These
+2. Image Container. This contains information necessary to find the raw image associated to a particular channel, as well as fields into which the raw image data itself can be inserted. As a convenience, it also contains a field into which the ROI definition can be inserted. This data is used exclusively in the nodes representing each imaging channel. In our example: "cy", "tmr", "dapi"
+
+3. User Data. Aside from the imageObject node and the nodes corresponding to each channel's raw image data, all other nodes must contain data of type "NodeData." Every piece of NodeData must at least define the types of data it depends on, descriptions of the reasons for depending on them, and a boolean flag indicating whether or not this piece of data needs to be updated. In our example, the nodes: "cy:Spots", "tmr:Spots", "nuclearMask", "cy:threshQC", "colocalization", and "tmr:threshQC" all contain NodeData in their data field.
+
+NodeData has an important subtype, "ProcessedData", to represent and store the results of computer image processing. In addition to defining all what a NodeData must define, ProcessedData must also define what it means to "run" that particular image processing step. In our example, the data in the nodes: "cy:Spots", "tmr:Spots", "nuclearMask", and "colocalization" are all processed node data, but "cy:threshQC" and "tmr:threshQC" are simply "nodeData"
+
+ 
+
+What it means to "update" data depends
