@@ -6,13 +6,13 @@ The image analysis itself may consist of several steps, with the results of late
 
 The core of rajlabimagetools is made up of:
 
-* A data structure, one for each ROI, to store for each analysis step: what type of analysis it was and what parameters were used, what other data the analysis depends on, and what are the results of the calculation.
+* A data structure, the "Image Object", one for each ROI, to store for each analysis step: what type of analysis it was and what parameters were used, what other data the analysis depends on, and what are the results of the calculation.
 
 * A set of tools to view and manipulate the above data structures.
 
-# The Data Structure
+# The Image Object Data Structure
 
-The most important part of the data structure is a [directed acyclic graph](http://en.wikipedia.org/wiki/Directed_acyclic_graph). Here is an example graph from a typical use case:
+The most important part of Image Object is a [directed acyclic graph](http://en.wikipedia.org/wiki/Directed_acyclic_graph). Here is an example graph from a typical use case:
 
 ![untitled.png](https://bitbucket.org/repo/gRe7Bo/images/3449611553-untitled.png)
 
@@ -32,7 +32,7 @@ The graph represents the following story:
 
 * Lastly, since automatic RNA detection is occasionally imperfect, we would like to be able to manually inspect the RNA detection and say whether the algorithm did a good job or not. This is a purely manual task, and the results are stored in the "cy:threshQC" and "tmr:threshQC" nodes.
 
-# Specification
+# Graph Specification
 
 Every node in the graph contains the following:
 
@@ -46,13 +46,13 @@ There are three types of data that can be contained in a node:
 
 * `improc2.dataNodes.ImageObjectBaseData`  contains information that defines the ROI in the field of view that the data structure pertains to. Contained only in the root node: "imageObject".
 
-* `improc2.dataNodes.ChannelStackContainer` contains information necessary to find the raw image associated to a particular channel, as well as fields into which the raw image data itself can be inserted. As a convenience, it also contains a field into which the ROI definition can be inserted. This data is used exclusively in the nodes representing each imaging channel. In our example: "cy", "tmr", "dapi"
+* `improc2.dataNodes.ChannelStackContainer` contains information necessary to find the raw image associated to a particular channel, as well as fields into which the raw image data itself can be inserted. As a convenience, it also contains a field into which the ROI definition can be inserted. This data is used exclusively in the dedicated nodes representing each imaging channel. In our example they are nodes "cy", "tmr", and "dapi".
 
 * `improc2.interfaces.NodeData`: All nodes except the base image object node and the dedicated channel nodes must contain data of this type. Any NodeData must at least define the types of data it depends on, descriptions of the reasons for depending on them, and a boolean flag indicating whether or not this piece of data needs to be updated. In our example, the nodes: "cy:Spots", "tmr:Spots", "nuclearMask", "cy:threshQC", "colocalization", and "tmr:threshQC" all contain NodeData in their data field. 
 
 `improc2.interfaces.ProcessedData` is a *subtype* of NodeData for data that represents and stores the results of computer image processing. In addition to defining all what a NodeData must define, ProcessedData must also define what it means to "run" that particular image processing step. In our example, the data in the nodes: "cy:Spots", "tmr:Spots", "nuclearMask", and "colocalization" are all ProcessedData, but "cy:threshQC" and "tmr:threshQC" are simply NodeData since they store the results of manual human inspection.
 
-In the current implementation of rajlabimagetools, these data structures are saved to disk as Matlab objects and are as such directly accessible to any user. However, we would strongly discourage direct manipulation of the graph by the user. Instead, restrict yourself to using the tools we provide, described below.
+In the current implementation of rajlabimagetools, these data structures are saved to disk as Matlab objects and are as such directly accessible to any user. However, we would strongly discourage direct manipulation of the graph. Instead, restrict yourself to using the tools we provide, described below.
 
 # Low level tools to manipulate the data structure
 
@@ -69,4 +69,144 @@ within a directory that contains images to launch a GUI that lets you define ROI
 
 ## Image Object Tools
 
+Once you a collection of image objects has been created on disk, there are a set of low level tools that can be used to manipulate this collection. Launch them by navigating to a directory and running:
 
+```
+#!matlab
+>> tools = improc2.launchImageObjectTools();
+>> tools
+
+tools = 
+
+              navigator: [1x1 improc2.utils.ImageObjectArrayCollectionNavigator]
+               iterator: [1x1 improc2.ImageObjectIterator]
+           objectHandle: [1x1 improc2.dataNodes.HandleToGraphBasedImageObject]
+     processorRegistrar: [1x1 improc2.dataNodes.ProcessorRegistrarForGraphBasedImageObject]
+            annotations: [1x1 improc2.utils.UISynchronizedNamedValuesAndChoices]
+    annotationItemAdder: [1x1 improc2.utils.TypeCheckedItemCollectionExtender]
+                refresh: @(varargin)navigator.discardUnsavedChangesAndReload(varargin{:})
+```
+
+The tools manage the collection of ImageObjects associated to all ROIs in all fields-of-view stored in the current directory. There are two types of tools:
+
+* manipulation and visualization tools that manipulate the data in the current ImageObject:
+```
+tools.objectHandle
+tools.processorRegistrar
+tools.annotations
+tools.annotationItemAdder
+```
+
+* navigation tools that change *which* is the current ImageObject and save changes in them to disk:
+```
+tools.navigator
+tools.iterator
+tools.refresh
+```
+
+## Navigating an Image Object collection
+
+### Organization of the collection
+
+There is a hierarchy of places where the Image Object live, with the on-disk saved data on one extreme, and the object currently available for manipulation on the other:
+
+* The full collection: A version of all the image objects from every field of view and every ROI stored on disk. In many of the unit tests included with rajlabimagetools, this on-disk collection is simulated by a full collection stored in memory.
+
+* The current field of view or "current Array": The navigation tools load all the image objects from a particular field of view into memory. This subset of image objects is referred to as the "currentArray" but may also be referred to as the "current File". 
+
+* The current object: The navigation tools copies one of the image objects in the current Array. It is this copy of the one Image Object (the "current Object") that is manipulated by all the manipulation tools.
+
+
+### The navigator
+
+Like many of the other image tools, simply typing the navigator's full variable name into the command line prints a description of what all it can do.
+```
+#!matlab
+>> tools.navigator
+
+ans = 
+
+* Class:
+    improc2.utils.ImageObjectArrayCollectionNavigator
+* Properties:
+    currentArrayNum                currentObjNum                  
+    numberOfArrays                 numberOfObjectsInCurrentArray  
+* Methods:
+    addActionAfterMoveAttempt(p, handleToObject, funcToRunOnIt)
+    addActionAfterMovingToNewArray(p, handleToObject, funcToRunOnIt)
+    addActionBeforeMoveAttempt(p, handleToObject, funcToRunOnIt)
+    discardUnsavedChangesAndReload(p)
+    disp(p)
+    saveIfNeedsSave(p)
+    tryToGoToArray(p, requestedArrayNum)
+    tryToGoToNextObj(p)
+    tryToGoToObj(p, requestedObj)
+    tryToGoToPrevObj(p)
+(...)
+```
+
+The properties `currentArrayNum` and `currentObjNum` are the numeric index of the current array (field of view) and the index of the current object, within that array. For casual browsing the most important methods are:
+
+* `tryToGoToNextObj` and `tryToGoToPrevObj`. These methods switch the current object to being the next or previous object, respectively. If the current object is already at the end of the current Array, attempting to go to the next object will make the navigator try to go to the first object of the next non-empty array. Similarly, it attempts to go to the last object of the previous non-empty array if you request previous object but are at the beginning of an array. If you request the next object but there *isn't* a next object because you are at the end of the entire collection the current object remains what it currently is without producing any error. You call this functions as:
+```
+>> tools.navigator.tryToGoToNextObj()
+>> tools.navigator.tryToGoToPrevObj()
+```
+
+* `tryToGoToObj(requestedObj)`. Call this method to change the current object to being any other object within the current array. For example:
+
+```
+>> tools.navigator.tryToGoToObj(2)
+```
+switches the current object to the Image Object at position 2 within the current array.
+
+* `tryToGoToArray(requestedArrayNum)`. Call this method to switch to any other array within your collection. However, if the requested array is empty, the navigator will first try to go to the next nonempty array, and if that fails, to the previous nonempty array. 
+
+
+The best place to see exactly how the navigator handles edge cases is by reading and executing the navigator's unit test, located at:
+
+```
+#!matlab
+>> edit improc2.utils.ImageObjectArrayCollectionNavigator_test
+```
+
+### When is data saved?
+
+Recall that there is a three level hierarchy: the full collection, the current array, and the current object. 
+
+Changes in the current object are saved to the current array when the user of the tools attempts to change which object is the current object. This happens any time any of the four "tryToGo" methods are called. Even if you call `tryToGoToObj` to go to the object that is already the current object.
+
+More importantly, changes in the current array are saved to disk, when the navigator attempts to move to a different array. This occurs on any call to  `tryToGoToArray`, even if you request the array that is already the current array. Saving the array to disk also occurs on any call to `tryToGoToNextObj` or `tryToGoToPrevObj` when you are the end or beginning of the current array, since this makes the navigator attempt to switch to a different array. Saving the current array to disk happens *after* saving changes in the current object to the current array.
+
+You can also force the changes in the current object and array to be saved to disk by calling:
+```
+#!matlab
+>> tools.navigator.saveIfNeedsSave()
+```
+which contrary to its name always saves the current array to disk.
+
+### Discarding changes.
+
+To discard any changes to the current object or current array and reload the copy that is stored on disk, call:
+```
+#!matlab
+>> tools.navigator.discardUnsavedChangesAndReload()
+```
+Alternatively, you can call `tools.refresh()` as a shortcut to achieve the same purpose. 
+
+### Adding events.
+
+When building a larger application such as a GUI using these tools, it is often necessary to perform certain actions when users navigate between objects, such as refreshing windows or setting a flag that the object has been manually reviewed.      
+
+```
+#!matlab
+tools.navigator.addActionAfterMoveAttempt(...)
+tools.navigator.addActionAfterMovingToNewArray(...)
+tools.navigator.addActionBeforeMoveAttempt(...)
+```
+Each method takes as its first argument a reference to a matlab handle object,and as its second argument a handle to a method or function to run on it. In a typical situation you may have an object `windowDisplayer` that controls drawing a window through its method `windowDisplayer.redraw()`. To have this redraw happen automatically whenever the current object is switched, call:
+
+```
+#!matlab
+>> tools.navigator.addActionAfterMoveAttempt(windowDisplayer, @redraw)
+```
