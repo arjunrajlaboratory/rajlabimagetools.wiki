@@ -264,7 +264,7 @@ To get data from a node in the Image Object graph use:
 >> data = tools.objectHandle.getProcessorData(nodeLabel, ...optionalArgs...)
 ```
 
-If called with just the `nodeLabel` argument, it will fetch the data in the node with exactly that name, as long as that node contains `NodeData`. However, if you specify as `nodeLabel` the name of a dedicated channel node or the image object parent node, the getter will attempt to fetch the data in a child node of that channel that contains `ProcessedData`. If more than one `ProcessedData` child is found, the getter returns the data with the least degrees of separation (shallowest) from the channel node. If there is more than one such node, the getter fails and throws an error.
+If called with just the `nodeLabel` argument, it will fetch the data in the node with exactly that name, as long as that node contains `NodeData`. However, if you specify as `nodeLabel` the name of a dedicated channel node or the imageObject root node, the getter will attempt to fetch the data in a child node of that channel that contains `ProcessedData`. If more than one `ProcessedData` child is found, the getter returns the data with the least degrees of separation (shallowest) from the starting node. If there is more than one such shallowest node, the getter fails and throws an error.
 
 If called with a `nodeLabel` first argument, and a string corresponding to a class name as the second argument, the getter will start at the node with label `nodeLabel` and search it and its descendents for a node with data of the type specified in the class name argument. The getter finds the shallowest match or fails if there is more than one shallowest match.
 
@@ -329,5 +329,5 @@ When you run an image processing step, the tool does the following:
 
 6. It replaces the newly processed data back into the node it came from.
 
-7. Flags all descendents of the newly processed data node for updating, just as if the node's data had been set using the setter.
+7. Flags all descendents of the newly processed data node for updating.
 
