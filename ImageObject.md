@@ -148,17 +148,8 @@ ans =
 The properties `currentArrayNum` and `currentObjNum` are the numeric index of the current array (field of view) and the index of the current object, within that array. For casual browsing the most important methods are:
 
 * `tryToGoToNextObj` and `tryToGoToPrevObj`. These methods switch the current object to being the next or previous object, respectively. If the current object is already at the end of the current Array, attempting to go to the next object will make the navigator try to go to the first object of the next non-empty array. Similarly, it attempts to go to the last object of the previous non-empty array if you request previous object but are at the beginning of an array. If you request the next object but there *isn't* a next object because you are at the end of the entire collection the current object remains what it currently is without producing any error. You call this functions as:
-```
->> tools.navigator.tryToGoToNextObj()
->> tools.navigator.tryToGoToPrevObj()
-```
 
-* `tryToGoToObj(requestedObj)`. Call this method to change the current object to being any other object within the current array. For example:
-
-```
->> tools.navigator.tryToGoToObj(2)
-```
-switches the current object to the Image Object at position 2 within the current array.
+* `tryToGoToObj(requestedObjNumber)`. Call this method to change the current object to being any other object within the current array. 
 
 * `tryToGoToArray(requestedArrayNum)`. Call this method to switch to any other array within your collection. However, if the requested array is empty, the navigator will first try to go to the next nonempty array, and if that fails, to the previous nonempty array. 
 
