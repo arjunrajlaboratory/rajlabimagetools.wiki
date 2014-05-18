@@ -147,7 +147,7 @@ ans =
 
 The properties `currentArrayNum` and `currentObjNum` are the numeric index of the current array (field of view) and the index of the current object, within that array. For casual browsing the most important methods are:
 
-* `tryToGoToNextObj` and `tryToGoToPrevObj`. These methods switch the current object to being the next or previous object, respectively. If the current object is already at the end of the current Array, attempting to go to the next object will make the navigator try to go to the first object of the next non-empty array. Similarly, it attempts to go to the last object of the previous non-empty array if you request previous object but are at the beginning of an array. If you request the next object but there *isn't* a next object because you are at the end of the entire collection the current object remains what it currently is without producing any error. You call this functions as:
+* `tryToGoToNextObj` and `tryToGoToPrevObj`. These methods switch the current object to being the next or previous object, respectively. If the current object is already at the end of the current Array, attempting to go to the next object will make the navigator try to go to the first object of the next non-empty array. Similarly, it attempts to go to the last object of the previous non-empty array if you request previous object but are at the beginning of an array. If you request the next object but there *isn't* a next object because you are at the end of the entire collection the current object remains what it currently is without producing any error. 
 
 * `tryToGoToObj(requestedObjNumber)`. Call this method to change the current object to being any other object within the current array. 
 
@@ -167,7 +167,7 @@ Recall that there is a three level hierarchy: the full collection, the current a
 
 Changes in the current object are saved to the current array when the user of the tools attempts to change which object is the current object. This happens any time any of the four "tryToGo" methods are called. Even if you call `tryToGoToObj` to go to the object that is already the current object.
 
-More importantly, changes in the current array are saved to disk, when the navigator attempts to move to a different array. This occurs on any call to  `tryToGoToArray`, even if you request the array that is already the current array. Saving the array to disk also occurs on any call to `tryToGoToNextObj` or `tryToGoToPrevObj` when you are the end or beginning of the current array, since this makes the navigator attempt to switch to a different array. Saving the current array to disk happens *after* saving changes in the current object to the current array.
+More importantly, changes in the current array are saved to disk right before the navigator attempts to move to a different array. This occurs on any call to  `tryToGoToArray`, even if you request the array that is already the current array. Saving the array to disk also occurs on any call to `tryToGoToNextObj` or `tryToGoToPrevObj` when you are the end or beginning of the current array, since this makes the navigator attempt to switch to a different array. Saving the current array to disk happens *after* saving changes in the current object to the current array.
 
 You can also force the changes in the current object and array to be saved to disk by calling:
 ```
@@ -283,7 +283,7 @@ Suppose you've taken data out of a node with the getter and modified it in some 
 >> tools.objectHandle.setProcessorData(modifiedData, nodeLabel, ...optionalArgs...)
 ```
 
-The setter uses the same logic as the getter to figure out which node to work on using the `nodeLabel` and optional arguments.
+The setter uses the same logic as the getter to figure out which node to work on using the `nodeLabel` and the class name optional argument.
 
 The modified data must be of the same class as the data that is already in the node or the setter will fail with an error.
 
@@ -295,5 +295,39 @@ For details and examples, read and execute the unit test:
 >> edit improc2.dataNodes.HandleToGraphBasedImageObject_test
 ```
 
+## Running an automated image processing step
 
-## 
+If a node stores the results of automated image processing (has data of type `ProcessedData`), that image processing step can be run as follows:
+
+```
+>> tools.objectHandle.runProcessor(imageProviders, nodeLabel, ...optionalArgs...)
+```
+The `nodeLabel` and optional arguments are used in exactly the same way as in the getter and setter to determine which node the user wants to run. 
+
+The `imageProviders` should be a `ChannelArray` of image providers, one for each channel, that are used to load raw images from disk into any `ChannelStackContainer` that may be needed to run the image processing step. They can be instantiated as follows:
+
+```
+#!matlab
+>> imageProviders = dentist.utils.makeFilledChannelArray(...
+    tools.objectHandle.channelNames, ...
+    @(channelName) improc2.ImageObjectCroppedStkProvider(pathToImages));
+```
+
+If running the image processing step does not require raw images, the `imageProviders` input is ignored (but you must still supply *something*, `imageProviders = []` will suffice).
+
+When you run an image processing step, the tool does the following:
+
+1. Fetches the node to run.
+
+2. Finds all immediate parents of the node and fetches their data. If any of these are flagged as themselves needing an update, the tool fails with an error.
+
+3. If any of the parent data is a `ChannelStackContainer`, the tool fills it with the cropped image using the user-supplied image Providers, and also fills in the cropped ROI mask field.
+
+4. It calls the `run` method of the data to process, passing in all of its parents' data as additional arguments, and obtains a new, now-processed, data object.
+
+5. It **flags the newly processed data as already updated**. (It sets `needsUpdate = false`)
+
+6. It replaces the newly processed data back into the node it came from.
+
+7. Flags all descendents of the newly processed data node for updating, just as if the node's data had been set using the setter.
+
