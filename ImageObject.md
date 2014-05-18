@@ -210,3 +210,99 @@ Each method takes as its first argument a reference to a matlab handle object,an
 #!matlab
 >> tools.navigator.addActionAfterMoveAttempt(windowDisplayer, @redraw)
 ```
+
+## Iterating through an Image Object Collection
+
+For batch processing it is necessary to repeat some manipulation for every image object in the collection. The iterator makes that simple. Every use of the iterator must follow this template:
+
+```
+#!matlab
+tools.iterator.goToFirstObject()
+
+while tools.iterator.continueIteration
+    (... manipulate the current object ...)
+    tools.iterator.goToNextObject()
+end
+```
+
+This will process every Image Object in the entire collection. 
+
+Advanced usage notes: Mixing iterator and navigator use. It is rare that an application would need to mix use of the iterator and the navigator. But if you do, it is important to keep in mind that an instance of the "tools" only tracks one current object and one current array. So if you `goToFirstObject` in the iterator, the navigator is also moved to the first object in the first array of the collection. The rules for when data gets saved are identical to the navigator. Anytime the iterator attempts to change the current Array, the existing array's data is saved to disk. *(In fact, the iterator is simply a wrapper that requests the navigator to step through every object from first to last.)* 
+
+## Adding data to the Image Object graph
+
+The Processor Registrar is the tool to add image processing data, both automated (`ProcessedData`) and manual (only `NodeData`), to the Image Object. Do so by calling the registerNewProcessor method, which despite its name is responsible for adding all types of data that can be added to the Image Object's directed acylcic graph.
+
+```
+#!matlab
+>> tools.processorRegistrar.registerNewProcessor(dataToAdd, parentNodeLabels, newNodeLabel)
+```
+
+* `dataToAdd` : An object of type `improc2.interfaces.NodeData`
+
+* `parentNodeLabels` : A cell array of labels of existing nodes indicating where to find the dependencies of the data the user wishes to add. If your data does not depend on any other nodes this will be an empty cell array.
+
+* `newNodeLabel` : A string that will be the label of the new data node.
+
+There is some flexibility in how the `parentNodeLabels` can be specified. For details and examples read and execute the unit test:
+
+```
+#!matlab
+>> edit improc2.dataNodes.ProcessorRegistrarForGraphBasedImageObject_test
+```
+
+You can ensure that your new node was added either visually by running:
+```
+#!matlab
+>> tools.objectHandle.view();
+```
+or programmatically by examining whether
+```
+#!matlab
+>> tools.objectHandle.hasProcessorData(newNodeLabel)
+```
+returns true.
+
+
+## Getting data from the Image Object graph
+
+To get data from a node in the Image Object graph use:
+
+```
+#!matlab
+>> data = tools.objectHandle.getProcessorData(nodeLabel, ...optionalArgs...)
+```
+
+If called with just the `nodeLabel` argument, it will fetch the data in the node with exactly that name, as long as that node contains `NodeData`. However, if you specify as `nodeLabel` the name of a dedicated channel node or the image object parent node, the getter will attempt to fetch the data in a child node of that channel that contains `ProcessedData`. If more than one `ProcessedData` child is found, the getter returns the data with the least degrees of separation (shallowest) from the channel node. If there is more than one such node, the getter fails and throws an error.
+
+If called with a `nodeLabel` first argument, and a string corresponding to a class name as the second argument, the getter will start at the node with label `nodeLabel` and search it and its descendents for a node with data of the type specified in the class name argument. The getter finds the shallowest match or fails if there is more than one shallowest match.
+
+For details and examples, read and execute the unit test:
+```
+#!matlab
+>> edit improc2.dataNodes.HandleToGraphBasedImageObject_test
+```
+
+## Setting data in an existing node of the Image Object graph
+
+Suppose you've taken data out of a node with the getter and modified it in some way. To put the modified data back in the node use:
+
+```
+#!matlab
+>> tools.objectHandle.setProcessorData(modifiedData, nodeLabel, ...optionalArgs...)
+```
+
+The setter uses the same logic as the getter to figure out which node to work on using the `nodeLabel` and optional arguments.
+
+The modified data must be of the same class as the data that is already in the node or the setter will fail with an error.
+
+More importantly, any time the data in a node is set, **all of its descendent nodes will be flagged for updating**. All `NodeData` has a `needsUpdate` field. This field will be set to true in all descendents of the modified node.
+
+For details and examples, read and execute the unit test:
+```
+#!matlab
+>> edit improc2.dataNodes.HandleToGraphBasedImageObject_test
+```
+
+
+## 
