@@ -15,7 +15,7 @@ $ hg update
 
 # Documentation
 
-* [Low level data structure and tools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject)
+* [Data structure and low-level tools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject)
 
 * Batch processing tools - Documentation Coming Soon
 
