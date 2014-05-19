@@ -17,6 +17,8 @@ $ hg update
 
 * [Data structure and low-level tools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject)
 
+* [Defining custom data and image processing steps](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/NodeData)
+
 * Batch processing tools - Documentation Coming Soon
 
 * Bundled GUIs - Documentation Coming Soon
