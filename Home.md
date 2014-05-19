@@ -19,7 +19,7 @@ $ hg update
 
 * [Defining custom data and image processing steps](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/NodeData)
 
-* Batch processing tools - Documentation Coming Soon
+* [Batch processing tools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Batch)
 
 * Bundled GUIs - Documentation Coming Soon
 
