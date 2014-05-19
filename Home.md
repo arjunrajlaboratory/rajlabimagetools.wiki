@@ -21,7 +21,7 @@ $ hg update
 
 * [Batch processing tools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Batch)
 
-* Bundled GUIs - Documentation Coming Soon
+* [Bundled GUIs](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/IncludedGUIs)
 
 
 # Compatibility
