@@ -12,6 +12,16 @@ Once you've installed rajlabimagetools, to get the latest version, navigate to y
 $ hg pull https://bitbucket.org/arjunrajlaboratory/rajlabimagetools
 $ hg update
 ```
+
+# Documentation
+
+* [Data structure and low-level tools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject)
+
+* Batch processing tools - Documentation Coming Soon
+
+* Bundled GUIs - Documentation Coming Soon
+
+
 # Compatibility
 
 If you created image objects with the version of rajlabimagetools existing prior to May 15th, 2014, they used a different underlying data structure. Go to the [compatibility repository](https://bitbucket.org/arjunrajlaboratory/imagetoolscompatibility/wiki/Home) and follow the instructions to convert any saved data that uses the older image object.
