@@ -52,6 +52,8 @@ There are three types of data that can be contained in a node:
 
 `improc2.interfaces.ProcessedData` is a *subtype* of NodeData for data that represents and stores the results of computer image processing. In addition to defining all what a NodeData must define, ProcessedData must also define what it means to "run" that particular image processing step. In our example, the data in the nodes: "cy:Spots", "tmr:Spots", "nuclearMask", and "colocalization" are all ProcessedData, but "cy:threshQC" and "tmr:threshQC" are simply NodeData since they store the results of manual human inspection.
 
+A description of how to define your own data and custom image processing steps is found in a [separate page](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/NodeData).
+
 In the current implementation of rajlabimagetools, these data structures are saved to disk as Matlab objects and are as such directly accessible to any user. However, we would strongly discourage direct manipulation of the graph. Instead, restrict yourself to using the tools we provide, described below.
 
 # Low level tools to manipulate the data structure
