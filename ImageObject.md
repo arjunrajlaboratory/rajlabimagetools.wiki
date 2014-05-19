@@ -92,7 +92,7 @@ The tools manage the collection of ImageObjects associated to all ROIs in all fi
 * manipulation and visualization tools that manipulate the data in the current ImageObject:
 ```
 tools.objectHandle
-tools.processorRegistrar
+tools.dataRegistrar
 tools.annotations
 tools.annotationItemAdder
 ```
