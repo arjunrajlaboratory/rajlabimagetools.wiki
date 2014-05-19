@@ -81,7 +81,7 @@ tools =
               navigator: [1x1 improc2.utils.ImageObjectArrayCollectionNavigator]
                iterator: [1x1 improc2.ImageObjectIterator]
            objectHandle: [1x1 improc2.dataNodes.HandleToGraphBasedImageObject]
-     processorRegistrar: [1x1 improc2.dataNodes.ProcessorRegistrarForGraphBasedImageObject]
+          dataRegistrar: [1x1 improc2.dataNodes.ProcessorRegistrarForGraphBasedImageObject]
             annotations: [1x1 improc2.utils.UISynchronizedNamedValuesAndChoices]
     annotationItemAdder: [1x1 improc2.utils.TypeCheckedItemCollectionExtender]
                 refresh: @(varargin)navigator.discardUnsavedChangesAndReload(varargin{:})
@@ -222,11 +222,11 @@ Advanced usage notes: Mixing iterator and navigator use. It is rare that an appl
 
 ## Adding data to the Image Object graph
 
-The Processor Registrar is the tool to add image processing data, both automated (`ProcessedData`) and manual (only `NodeData`), to the Image Object. Do so by calling the registerNewProcessor method, which despite its name is responsible for adding all types of data that can be added to the Image Object's directed acylcic graph.
+The Data Registrar is the tool to add image processing data, both automated (`ProcessedData`) and manual (only `NodeData`), to the Image Object. Do so by calling the registerNewData method:
 
 ```
 #!matlab
->> tools.processorRegistrar.registerNewProcessor(dataToAdd, parentNodeLabels, newNodeLabel)
+>> tools.dataRegistrar.registerNewData(dataToAdd, parentNodeLabels, newNodeLabel)
 ```
 
 * `dataToAdd` : An object of type `improc2.interfaces.NodeData`
@@ -250,7 +250,7 @@ You can ensure that your new node was added either visually by running:
 or programmatically by examining whether
 ```
 #!matlab
->> tools.objectHandle.hasProcessorData(newNodeLabel)
+>> tools.objectHandle.hasData(newNodeLabel)
 ```
 returns true.
 
@@ -261,7 +261,7 @@ To get data from a node in the Image Object graph use:
 
 ```
 #!matlab
->> data = tools.objectHandle.getProcessorData(nodeLabel, ...optionalArgs...)
+>> data = tools.objectHandle.getData(nodeLabel, ...optionalArgs...)
 ```
 
 If called with just the `nodeLabel` argument, it will fetch the data in the node with exactly that name, as long as that node contains `NodeData`. However, if you specify as `nodeLabel` the name of a dedicated channel node or the image object parent node, the getter will attempt to fetch the data in a child node of that channel that contains `ProcessedData`. If more than one `ProcessedData` child is found, the getter returns the data with the least degrees of separation (shallowest) from the channel node. If there is more than one such node, the getter fails and throws an error.
@@ -280,7 +280,7 @@ Suppose you've taken data out of a node with the getter and modified it in some 
 
 ```
 #!matlab
->> tools.objectHandle.setProcessorData(modifiedData, nodeLabel, ...optionalArgs...)
+>> tools.objectHandle.setData(modifiedData, nodeLabel, ...optionalArgs...)
 ```
 
 The setter uses the same logic as the getter to figure out which node to work on using the `nodeLabel` and the class name optional argument.
