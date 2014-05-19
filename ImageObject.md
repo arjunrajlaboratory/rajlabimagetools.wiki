@@ -89,7 +89,7 @@ tools =
 
 The tools manage the collection of ImageObjects associated to all ROIs in all fields-of-view stored in the current directory. There are two types of tools:
 
-* manipulation and visualization tools that manipulate the data in the current ImageObject:
+* Tools that manipulate, extract or display the data in the current ImageObject:
 ```
 tools.objectHandle
 tools.dataRegistrar
@@ -295,7 +295,7 @@ For details and examples, read and execute the unit test:
 >> edit improc2.dataNodes.HandleToGraphBasedImageObject_test
 ```
 
-## Running an automated image processing step
+## Running an automated image processing step.
 
 If a node stores the results of automated image processing (has data of type `ProcessedData`), that image processing step can be run as follows:
 
@@ -330,4 +330,84 @@ When you run an image processing step, the tool does the following:
 6. It replaces the newly processed data back into the node it came from.
 
 7. Flags all descendents of the newly processed data node for updating.
+
+As before, for details and examples, read and execute the unit test:
+```
+#!matlab
+>> edit improc2.dataNodes.HandleToGraphBasedImageObject_test
+```
+
+## Running all processors for data that needs updating
+
+To have the tools walk through the current Image Object graph and run every processor for data that needs updating, run:
+
+```
+#!matlab
+>> tools.objectHandle.updateAllProcessedData(imageProviders)
+```
+
+The `imageProviders` input has the same requirements as when it is used in the `runProcessor` method described previously. 
+
+The updater will walk through every node in the data graph, in the order that they were added to the graph. If the node has `ProcessedData` and it is flagged for updating, the updater runs the corresponding processor, as long as its parent nodes are updated. This procedure guarantees that every processable node will be updated, except for the descendents of non-processable data (such as human inspection data nodes) that are themselves flagged for update. The user must update such nodes by other means, and then rerun the `updateAllProcessedData` method. 
+
+
+## Other Things you can get out of the Image Object Handle
+
+The objectHandle in the tools offers a few other potentially useful methods and properties. Type its name in the command line to get more info.
+
+```
+#!matlab
+>> tools.objectHandle
+
+ans = 
+
+* Class:
+    improc2.dataNodes.HandleToGraphBasedImageObject
+* Properties:
+    channelNames  
+* Methods:
+    disp(p)
+    bbox getBoundingBox(p)
+    objMask getCroppedMask(p)
+    [pData, foundNodeLabel] getData(p, nodeLabel, dataClassName)
+    dirPath getImageDirPath(p)
+    fileName getImageFileName(p, channelName)
+    imFileMask getMask(p)
+    metadata getMetaData(p)
+    boolean hasData(p, nodeLabel, dataClassName)
+    runProcessor(p, imageProviderChannelArray, nodeLabel, dataClassName)
+    setData(p, pData, nodeLabel, dataClassName)
+    updateAllProcessedData(p, imageProviderChannelArray)
+    h view(p)
+```
+
+Some of the properties and methods not covered above include:
+
+```
+#!matlab
+>> channelNames = tools.objectHandle.channelNames;
+```
+
+returns a cell array of the names of the image channels associated with this image object.
+
+```
+#!matlab
+>> imFileMask = tools.objectHandle.getMask();
+>> objMask = tools.objectHandle.getCroppedMask();
+>> bbox = tools.objectHandle.getBoundingBox();
+```
+The first method returns the binary mask that defines this ImageObject's ROI within the full field of view of the images it comes from. The second method returns a cropped version of the ROI. The last method returns an array of four numbers defining the cropping rectangle.
+
+```
+#!matlab
+>> metaData = tools.objectHandle.getMetaData();
+```
+returns the Image Object's "meta data" which for the moment has no specified format or contents.
+
+```
+#!matlab
+>> dirPath = tools.objectHandle.getImageDirPath();
+>> fileName = tools.objectHandle.getImageFileName(channelName);
+```
+Upon creating an ImageObject, it stores the directory path of the raw images that it is derived from, and the filenames of the raw images for each imaging channel. The above two methods allow user access to this path and these file names.
 
