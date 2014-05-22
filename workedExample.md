@@ -108,7 +108,7 @@ Usually we want to figure out the distribution of RNA counts of our segmented re
 Launch the data extractor:
 ```
 #!matlab
->> dataExractor = improc2.launchDataExtractor;
+>> dataExtractor = improc2.launchDataExtractor;
 ```
 
 Specify that the number of RNA spots in channels cy, alexa, tmr should be extracted and put into columns
