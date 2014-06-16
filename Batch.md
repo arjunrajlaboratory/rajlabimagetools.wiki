@@ -123,12 +123,6 @@ The most common reason to extract from the object itself is to get some property
 >> dataExtractor.extractFromObj('area', getObjArea);
 ```
 
-For a working example, see the unit test:
-```
-#!matlab
->> edit improc2.launchDataExtractor_test
-```
-
 ### Performing the extraction
 
 Once you've specified all the extractions you want, run:
@@ -138,3 +132,10 @@ Once you've specified all the extractions you want, run:
 >> extractor.extractAllToCSVFile(csvfileName)
 ```
 where `csvfileName` is a string with the name of the desired output csv file. 
+
+
+For a working example, see the unit test:
+```
+#!matlab
+>> edit improc2.launchDataExtractor_test
+```
