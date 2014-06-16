@@ -1,4 +1,3 @@
-
 There are batch processing tools that facilitate adding data, running processors, updating ImageObjects, and creating summarized comma-separated tables from an entire collection of Image Objects, such as what you might have stored on disk.
 
 ## Batch add data nodes to a collection
@@ -75,6 +74,8 @@ The DataExtractor is the tool for the job:
     Reading data file: ...
 ```
 
+### Extracting from Data Nodes
+
 Specify each item you wish to extract using a call to the extractor's `extractFromProcessorData` method (which despite its name can be used to extract data from any `NodeData`, processor-related or not):
 
 ```
@@ -88,7 +89,7 @@ We'll go through input arguments from last to first:
 
 `whatToExtract` can be either a string or a function handle. If it is a string, the extractor will interpret that the data in the node has a field with that name, and will extract its value. If it is a function handle, the extractor will apply that function to the data in the node and save the result. Most often the function of interest is a method of the class that the data is an instance of. Whether you supply a string or a function, the return value must be a scalar number, a scalar boolean or a single string. The extractor cannot extract arrays.
 
-`columnName` is the name you want to give the column correspondening to these values in the final extracted table. 
+`columnName` is the name you want to give the column corresponding to these values in the final extracted table. 
 
 As an example,
 ```
@@ -104,13 +105,33 @@ This command:
 ```
 instructs the extractor to search the Image Object tree for a node with data of type `CellVolumeData`, take the value of this data's `volume` field, and that the resulting column in the summarized table should be named "cell volume".
 
-For details and examples, read and run the unit test:
+### Extracting from the Image Object
+
+For some situations it is necessary to extract data that is inherent to the ImageObject rather than to the data nodes that were added during processing. To extract directly from the ImageObject, use the extractor's "extractFromObj" method:
+
 ```
 #!matlab
->> edit improc2.extraction.DataExtractorFromAllObjects_test
+>> dataExtractor.extractFromObj(columnName, whatToExtract)
+```
+As before the, the `columnName` will be the name of the resulting column in the final extracted data. When extracting from the object, `whatToExtract` must be a function handle for a function that takes the ImageObjectHandle as its argument and returns a single value. 
+
+The most common reason to extract from the object itself is to get some property related to the ImageObject's mask, usually its area. Here's how you would specify creating a column in the output called "area" with the ImageObject's area:
+
+```
+#!matlab
+>> getObjArea = @(objH) sum(sum(objH.getCroppedMask()));
+>> dataExtractor.extractFromObj('area', getObjArea);
 ```
 
-Once you've specified all the values you'd like to extract, run:
+For a working example, see the unit test:
+```
+#!matlab
+>> edit improc2.launchDataExtractor_test
+```
+
+### Performing the extraction
+
+Once you've specified all the extractions you want, run:
 
 ```
 #!matlab
