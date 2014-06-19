@@ -28,6 +28,10 @@ $ hg update
 
 If you created image objects with the version of rajlabimagetools existing prior to May 15th, 2014, they used a different underlying data structure. Go to the [compatibility repository](https://bitbucket.org/arjunrajlaboratory/imagetoolscompatibility/wiki/Home) and follow the instructions to convert any saved data that uses the older image object.
 
+# RNA Spot Finding in Tiled Images
+
+rajlabimagetools contains a sub-package devoted to analyzing tiled images for RNA spots. See its [documentation](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Dentist).
+
 # License
 
 We have not figured this out yet. Please assume for now no right to distribute copies or modifications of this software. Point them here instead.
