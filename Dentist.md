@@ -37,11 +37,21 @@ To now process the images, finding spots and centroids (cells) and matching spot
 
 This may take some time, and will save the results to your working directory.
 
-Lastly, launch the GUI with:
+Once done, you can launch the GUI with:
 
 ```
 >> dentist.launchGUI();
 ```
+
+Use the save button to save any changes to the data - only changes to the thresholds or to the deletions merit saving. When done, close the window.
+
+To access the spots and centroids for other uses in Matlab, such as exporting to a text file, use:
+
+```
+>> spotsAndCentroids = dentist.load();
+```
+
+which creates an object in your workspace that you can query for the list and locations of centroids, as well as how many RNA spots in each color are assigned to them.
 
 
 
