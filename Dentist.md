@@ -1,6 +1,6 @@
 # Introduction
 
-The application takes as its starting point a collection of single-plane images, possibly in multiple channels, that tile a large field of view in a microscope.
+The application takes as its starting point a collection of single-plane images, possibly in multiple channels, that tile a large field of view in a microscope. It is named "Dentist" for historical reasons.
 
 Dentist analyzes the stitched-together image to find cells using a nuclear stain and RNA spots. It assigns RNA spots to cells, and lets you visualize the results using the dentistGUI.
 
