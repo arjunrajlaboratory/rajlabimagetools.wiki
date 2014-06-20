@@ -40,10 +40,14 @@ This may take some time, and will save the results to your working directory.
 Once done, you can launch the GUI with:
 
 ```
->> dentist.launchGUI();
+>> controls = dentist.launchGUI();
 ```
 
-Use the save button to save any changes to the data - only changes to the thresholds or to the deletions merit saving. When done, close the window.
+Use the save button to save any changes to the data - only changes to the thresholds or to the deletions merit saving. 
+
+the `controls` structure returned by the GUI launcher contains references to many objects that can be used to control or query GUI state and objects that can be queried for actual data. For more info on any of these objects, use the `moreinfo` command.
+
+When done, close the window, and clear the `controls` variable from your workspace.
 
 To access the spots and centroids for other uses in Matlab, such as exporting to a text file, use:
 
@@ -52,6 +56,5 @@ To access the spots and centroids for other uses in Matlab, such as exporting to
 ```
 
 which creates an object in your workspace that you can query for the list and locations of centroids, as well as how many RNA spots in each color are assigned to them.
-
 
 
