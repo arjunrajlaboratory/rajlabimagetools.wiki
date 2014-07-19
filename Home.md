@@ -1,10 +1,9 @@
-# List of all pages in this Wiki #
+This repository contains some of the image processing tools we use in the [Raj Lab](http://rajlab.seas.upenn.edu) primarily to analyze single molecule RNA-FISH data. 
+
+### List of all pages in this Wiki ###
 
 [TOC]
 
-# rajlabimagetools Wiki #
-
-This repository contains some of the image processing tools we use in the [Raj Lab](http://rajlab.seas.upenn.edu) primarily to analyze single molecule RNA-FISH data. 
 
 # Getting Started
 
