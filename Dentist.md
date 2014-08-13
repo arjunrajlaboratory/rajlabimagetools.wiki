@@ -27,7 +27,7 @@ Images in a tiling array usually overlap. Run the following to open a GUI that h
 >> dentist.setImageOverlap();
 ```
 
-If it turns out that the tiling is quite skewed, you can click the red "Shift GUI" button. Documentation for that feature is forthcoming. Otherwise click 'Select' to save and quit.
+If it turns out that the tiling is quite skewed, you can click the red "Shift GUI" button which will launch the shiftGUI. Documentation for operating this GUI can be found [here](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Shift)
 
 To now process the images, finding spots and centroids (cells) and matching spots to centroids, run:
 
