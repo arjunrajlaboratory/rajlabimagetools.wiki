@@ -44,4 +44,47 @@ segment.SegmentGUI();
 bw = im2bw(img, factor * graythresh(img));
 ```
 
+# Adding New Algorithms
 
+**Add To Popup:** Next, add the option to the popup menu. Open the createAndLayoutMainGUI script:
+
+```
+edit segment.createAndLayoutMainGUI
+```
+
+Find, the following segment of code:
+
+```
+Hs.algorithmMenu = uicontrol('Style','popupmenu',...
+        'Units','normalized',...
+        'Parent', Hs.editPanel,...
+        'String',{'Trivial Division','Canny Watershed', 'Gray Watershed'},...
+        'Position',[0.45, 0.68, 0.50, 0.27]);
+```
+
+Add 'Magic' to the end of the 'String' cell array.
+
+**Add Case in SegmentManager:** 
+
+Find the switch statement in the *segmentImage(p)* function and add the following case to the switch statement:
+
+```
+case 'Canny Watershed'
+    pixelList = segment.segmenters.cannyWatershed.segmentImage(imageSet('dapi'), imageSet(channelToSegment), OPTIONS);
+``` 
+
+**Add Package:** Let's say you wanted to create an auto-segmentation algorithm called "Magic". First, create a +magic package whose path is given by:
+
+```
+~/rajlab/imageProcessing/+segment/+segmenters/+magic
+```
+
+**Add Segment Script** Add *segmentImage(dapiImage, chanImage, OPTIONS)* script to the +magic package.
+
+```
+function pixelList = segmentImage(dapiStack, chanStack, OPTIONS)
+    # Segmentation code
+end
+```
+
+It is required that a *segmentImage* script is contained within each algorithm's package.
