@@ -44,6 +44,7 @@ segment.SegmentGUI();
 bw = im2bw(img, factor * graythresh(img));
 ```
 
+
 # Adding New Algorithms
 
 **Add To Popup:** Next, add the option to the popup menu. Open the createAndLayoutMainGUI script:
