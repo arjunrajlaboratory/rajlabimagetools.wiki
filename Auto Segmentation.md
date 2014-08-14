@@ -1,0 +1,47 @@
+# Introduction
+
+# Workflow
+
+1. Navigate to the directory that contains your image files. 
+2. Launch the GUI
+
+```
+segment.SegmentGUI();
+```
+3. Select the desired auto-segmentation algorithm from the drop-down list.
+4. Select desired options in "ALGORITHM_NAME Options".
+5. Press "Auto Segment" button.
+6. If settings are acceptable, select "Run On All Images" button
+7. Use Next and Previous buttons to navigate between images and view the segmentation results. Edit the results by toggling between the "Delete" and "Segment" modes. 
+
+# UI Controls
+
+**Top Panel**
+
+* **"Image # of #" TextView** Position in directory's images
+
+* **Previous/Next** Navigate between images. Next button causes that image's data files to be overwritten. The segmentations displayed are saved. Previous button loads the segmentations from runtime memory. SegmentGUI never loads from data files.
+
+** Algorithm Panel **
+
+* **Algorithm Drop-Down** Select which algorithm is used when auto-segmenting. The options contained in the "Algorithm Options" panel will change when a different algorithm is selected.
+
+* **Auto Segment** The algorithm is run on the current image.
+
+* **Delete/Segment** Toggle click mode. Delete mode allows you to delete segmentations by simply clicking within the segmentation boundary. Segment mode allows you to draw new segmentations using your cursor.
+
+**Display Options Panel**
+
+* **Show Nuclei** Toggle nuclei overlay
+
+** Algorithm Options Panel**
+
+* **Subtract Median** Median image intensity is subtracted from the image before running the auto-segmentation algorithm.
+
+* **Slider - Gray Watershed** A factor multiplied by the result returned by graythresh function when converting to a binary image. Full context:
+
+```
+bw = im2bw(img, factor * graythresh(img));
+```
+
+
