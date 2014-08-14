@@ -69,7 +69,7 @@ Add 'Magic' to the end of the 'String' cell array.
 Find the switch statement in the *segmentImage(p)* function and add the following case to the switch statement:
 
 ```
-case 'Canny Watershed'
+case 'Magic'
     pixelList = segment.segmenters.cannyWatershed.segmentImage(imageSet('dapi'), imageSet(channelToSegment), OPTIONS);
 ``` 
 
@@ -99,5 +99,31 @@ pixelList is a cell array of matrices where each matrix contains a list of indic
 
 The resulting pixelList would be {[1, 2, 6, 7], [17, 18, 22, 23}
 
-**Add Algorithm Specific Options:** 
+**Add Algorithm Specific Options:** First add a function *addMagicOptions(optionsLayout)* to the following directory:
+
+```
+~/rajlab/imageProcessing/+segment/+optionViews/
+```
+
+This is for UIControls such as checkboxes or sliders. It should return a structure with handles to the UI elements. See other functions in the +optionViews package for examples.
+
+Next, edit the OptionsManager so that these UIControls can be interpreted. OptionsManager is located at:
+
+```
+rajlab/imageProcessing/+segment/OptionsManager
+```
+
+In the *setOptionsByAlgorithmName(p, algorithmName)* function add a case to the switch statement:
+
+```
+case 'Magic'
+    p.VIEWS = segment.optionViews.addMagicOptions(p.optionsLayout);
+```
+
+Then, add a case to the *getOptions(p)* function's switch statement. The OPTIONS structure contains data that will be passed to the segmentation algorithm. For example, if you had one checkbox in the Algorithm Options panel called *subtractMedianCheckkBox*, then the code might look like the following:
+
+```
+case 'Trivial Division'
+    OPTIONS.subtractMedian = get(p.VIEWS.subtractMedianCheckBox, 'Value');
+```
 
