@@ -123,7 +123,7 @@ case 'Magic'
 Then, add a case to the *getOptions(p)* function's switch statement. The OPTIONS structure contains data that will be passed to the segmentation algorithm. For example, if you had one checkbox in the Algorithm Options panel called *subtractMedianCheckkBox*, then the code might look like the following:
 
 ```
-case 'Trivial Division'
+case 'Magic'
     OPTIONS.subtractMedian = get(p.VIEWS.subtractMedianCheckBox, 'Value');
 ```
 
