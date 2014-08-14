@@ -79,12 +79,25 @@ case 'Canny Watershed'
 ~/rajlab/imageProcessing/+segment/+segmenters/+magic
 ```
 
-**Add Segment Script** Add *segmentImage(dapiImage, chanImage, OPTIONS)* script to the +magic package.
+**Add Segment Script:** Add *segmentImage(dapiImage, chanImage, OPTIONS)* script to the +magic package.
 
 ```
 function pixelList = segmentImage(dapiStack, chanStack, OPTIONS)
-    # Segmentation code
+    Segmentation code
 end
 ```
 
-It is required that a *segmentImage* script is contained within each algorithm's package.
+pixelList is a cell array of matrices where each matrix contains a list of indices belonging to a single image. For example, let's say that the matrix below is a binary image where 1's represent cells and 0's represent the background.
+
+```
+1 1 0 0 0
+1 1 0 1 1
+0 0 0 1 1
+0 0 0 0 0
+0 0 0 0 0
+```
+
+The resulting pixelList would be {[1, 2, 6, 7], [17, 18, 22, 23}
+
+**Add Algorithm Specific Options:** 
+
