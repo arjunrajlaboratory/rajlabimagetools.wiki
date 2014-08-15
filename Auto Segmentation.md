@@ -98,7 +98,7 @@ pixelList is a cell array of matrices where each matrix contains a list of indic
 0  0  0  0  0
 ```
 
-The resulting pixelList would be {[1, 2, 6, 7], [17, 18, 22, 23}
+The resulting pixelList would be {[1, 2, 6, 7], [17, 18, 22, 23]}
 
 **Add Algorithm Specific Options:** First add a function *addMagicOptions(optionsLayout)* to the following directory:
 
