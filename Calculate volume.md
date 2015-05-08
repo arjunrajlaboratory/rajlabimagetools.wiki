@@ -67,7 +67,7 @@ All of this data is stored in memory, not written to disk. See below for how to 
 
 Begin by navigating to a directory of data files that have been processed through our analysis pipeline (see the [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)).
 
-The next steps are very similar to above, but note that this WILL write to disk. See 
+The next steps are very similar to above, but note that this WILL write to disk. See the test code at the end of this section for other options. The following code calculates volume for all data files in the folder in which it is run.
 ```
 $ improc2.tests.cleanupForTests;
 
