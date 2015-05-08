@@ -30,7 +30,7 @@ Define the camera pixel size (for our camera, each pixel is 0.125µm x 0.125µm)
 
 Specify the channel used to image the highly abundant “volume guide gene”. We used GAPDH as our guide gene, and we imaged it in the NIR channel.
 ```
->> highDensitySpotsChannel = ‘NIR’;
+>> highDensitySpotsChannel = ‘nir’;
 ```
 
 Initialize the volume processor for all objects (in the example case, we only have one object). This creates a node called ‘volume’ that depends on the ‘imageObject’, ‘dapi’, and ‘nir’ nodes:
