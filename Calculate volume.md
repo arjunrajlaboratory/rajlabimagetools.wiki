@@ -59,7 +59,7 @@ The volume in cubic microns:
 
 Display the contour of the top of the cell:
 ```
->> volumeData.showCell
+>> volumeData.showShell
 ```
 
 All of this data is stored in memory, not written to disk. See below for how to write to disk.
