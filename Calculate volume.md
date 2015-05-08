@@ -87,7 +87,7 @@ The next steps are very similar to above, but note that this WILL write to disk.
 >> improc2.processing.updateAll(onDisk);
 ```
 
-Finally, extract volume data:
+Finally, extract volume data. Note that this will only work if volume data has been written to disk.
 ```
 >> extractor = improc2.launchDataExtractor();
 >> extractor.extractFromProcessorData('high-concentration RNA count',@getNumSpots,'nir:Spots');
