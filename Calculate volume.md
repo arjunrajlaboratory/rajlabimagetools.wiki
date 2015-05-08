@@ -8,7 +8,7 @@ To correctly calculate volume, it is extremely important to segment cells accura
 
 If your installation of the software ended up in ~/Documents/MATLAB/rajlabimagetools, the example data is located in:
 ```
->> ~/Documents/MATLAB/rajlabimagetools/+improc2/+tests/+volumedata
+~/Documents/MATLAB/rajlabimagetools/+improc2/+tests/+volumedata
 ```
 
 To access and load the data into memory, from any folder run the following:
