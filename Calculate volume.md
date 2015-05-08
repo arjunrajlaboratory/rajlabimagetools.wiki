@@ -35,6 +35,7 @@ Specify the channel used to image the highly abundant “volume guide gene”. W
 
 Initialize the volume processor for all objects (in the example case, we only have one object). This creates a node called ‘volume’ that depends on the ‘imageObject’, ‘dapi’, and ‘nir’ nodes:
 ```
+>> dataAdder = improc2.processing.DataAdder(collection);
 >> dataAdder.addDataToObject(improc2.nodeProcs.VolumeFromRnaPoints(zPlaneSpacing,xyPixelWidth),{'imageObject','dapi',highDensitySpotsChannel},'volume');
 >> dataAdder.repeatForAllObjectsAndQuit();
 ```
