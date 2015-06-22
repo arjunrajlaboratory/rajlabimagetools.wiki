@@ -1,0 +1,109 @@
+# Transcription Site GUI #
+
+This GUI assists with analysis of transcription sites as a postprocessing tool. It requires that all data already be segmented, processed and thresholded as can done by following the worked example. The GUI allows the user to pass both intron and exon images or just the exon images to specify transcription sites from.
+![FittedNodes.png](https://bitbucket.org/repo/gRe7Bo/images/1360309494-FittedNodes.png)
+## Launch GUI ##
+
+The GUI is launched by the command:
+
+```
+#!Matlab
+
+improc2.txnSites.launchGUI(exonChannelName, IntronChannelName, varargin)
+```
+
+
+Varargin maybe the directory of the objects to be examined, a handle to a collection of objects to be examined or left blank in which case the current directory is used. The variable exonChannelName should be a string with the conventional name for dye colors (‘alexa’, ‘tmr’, ‘cy’, ‘nir’, ‘gfp’). The same is true for intronChannelName, though you may also use the string ‘none’ to call the GUI if only exon images were taken.
+
+When called, it will begin fitting a Gaussian to each of the spot in the specified channel. The resulting data tree will appear something like this with fitted data nodes for the intron and exon channels specified
+
+
+
+## The GUI ##
+![Screen Shot 2015-06-19 at 2.42.26 PM.png](https://bitbucket.org/repo/gRe7Bo/images/2289060899-Screen%20Shot%202015-06-19%20at%202.42.26%20PM.png)
+
+Most of buttons are fairly intuitive. The intron/exon adjust boxes take number inputs and adjust the brightness of one relative to the other. To select a transcription site simply click on the image at a point near the site. The GUI will automatically locate the nearest exon and intron spot, draw a circle around the exon spot, and will use the exon spot as a guide to check if the intron spot colocalizes. The command window will let you know how many of your spots are colocalized. If there are no intron spots above the manually set threshold, the command window will inform you that there are no intron spots. In the transcription site data node are the x-y coordinates of each selected intron and exon spot, the amplitude of the fitted gaussian (which corresponds to the intensity of the spot in arbitrary units) and the coordinates and amplitude of colocalized spots. The colocalized data is just the subset of data stored in exons that also colocalized with the intron data. After manually checking each image object the data tree will look like this. 
+![Screen Shot 2015-06-22 at 9.18.20 AM.png](https://bitbucket.org/repo/gRe7Bo/images/2597489862-Screen%20Shot%202015-06-22%20at%209.18.20%20AM.png)
+## The Data ##
+
+To examine the data, first launch the image object tools by the command:
+
+```
+#!Matlab
+
+tools = improc2.launchImageObjectTools();
+```
+
+
+The data values can be obtained through the command
+
+```
+#!Matlab
+
+tools.objectHandle.getData(‘alexatmr:TxnSites’)
+%Note - change ‘alexatmr’ to exon channel followed by intron channel. If there are only exons, the node is labeled with only the exon channel, i.e. ‘alexa:TxnSites’
+```
+
+
+Below is a sample code to extract data to a large table
+
+
+```
+#!Matlab
+
+contents = dir('data*');
+tools = improc2.launchImageObjectTools;
+iterator = tools.iterator;
+
+numberOfObjects = 0;
+for i = 1:numel(contents)
+    load(contents(i).name);
+    numberOfObjects = numberOfObjects + numel(objects);
+end
+
+objectNumbers = [];
+ArrayNumbers = [];
+GeneExonSpots = [];
+GeneIntronSpots = [];
+GeneTxnSites = [];
+GeneTxnIntensity = [];
+GenemRNAintensity = []; %intensity of a typical gene mRNA (exons)
+for i = 1:numberOfObjects
+    if(~tools.annotations.getValue('isGood'))
+        iterator.goToNextObject;
+        continue;
+    end
+    ArrayNumbers = [ArrayNumbers, tools.navigator.currentArrayNum];
+    objectNumbers = [objectNumbers, tools.navigator.currentObjNum];
+
+    x=(tools.objectHandle.getData('alexa:Spots').regionalMaxValues>...
+        tools.objectHandle.getData('alexa:Spots').threshold);
+    GeneExonSpots = [GeneExonSpots, numel(find(x))];
+    x=(tools.objectHandle.getData('tmr:Spots').regionalMaxValues >...
+       tools.objectHandle.getData('tmr:Spots').threshold);
+    GeneIntronSpots = [GeneIntronSpots, numel(find(x))];
+
+    GeneTxnSites = [GeneTxnSites, numel(tools.objectHandle.getData('alexatmr:TxnSites').ColocXs)];
+    intensity = tools.objectHandle.getData('alexatmr:TxnSites').ColocIntensity;
+    if(numel(intensity) == 0)
+        GeneTxnIntensity = [GeneTxnIntensity, 0];
+    else
+        GeneTxnIntensity = [GeneTxnIntensity, mean(intensity)];
+    end
+    x = tools.objectHandle.getData('alexa:Fitted').getFittedSpots;
+    Amp = zeros(numel(x), 1);
+    for j = 1:numel(x)
+        Amp(j) = x(j).amplitude;
+    end
+    if(numel(Amp) > 0)
+        GenemRNAintensity = [GenemRNAintensity, median(Amp)];
+    else
+        GenemRNAintensity = [GenemRNAintensity,0];
+    end
+end
+
+BigTable = table(ArrayNumbers’, objectNumbers’, GeneExonSpots’, GeneIntronSpots’, ...
+   GeneTxnSites’, GeneTxnIntensity’, GenemRNAintensity’) 
+
+
+```
