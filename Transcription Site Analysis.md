@@ -1,6 +1,6 @@
 # Transcription Site GUI #
 
-This GUI assists with analysis of transcription sites as a postprocessing tool. It requires that all data already be segmented, processed and thresholded as can done by following the worked example. The GUI allows the user to pass both intron and exon images or just the exon images to specify transcription sites from.
+This GUI assists with analysis of transcription sites as a postprocessing tool. It requires that all data already be segmented, processed and thresholded as can done by following the [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample). The GUI allows the user to pass both intron and exon images or just the exon images to specify transcription sites from.
 ![FittedNodes.png](https://bitbucket.org/repo/gRe7Bo/images/1360309494-FittedNodes.png)
 ## Launch GUI ##
 
