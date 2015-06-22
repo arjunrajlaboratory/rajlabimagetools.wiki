@@ -1,7 +1,7 @@
 # Transcription Site GUI #
 
-This GUI assists with analysis of transcription sites as a postprocessing tool. It requires that all data already be segmented, processed and thresholded as can done by following the [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample). The GUI allows the user to pass both intron and exon images or just the exon images to specify transcription sites from.
-![FittedNodes.png](https://bitbucket.org/repo/gRe7Bo/images/1360309494-FittedNodes.png)
+This GUI assists with analysis of transcription sites as a postprocessing tool. It requires that all data already be segmented, processed and thresholded as can done by following the [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample). The GUI allows the user to pass both intron and exon images or just the exon images.
+
 ## Launch GUI ##
 
 The GUI is launched by the command:
@@ -17,7 +17,7 @@ Varargin maybe the directory of the objects to be examined, a handle to a collec
 
 When called, it will begin fitting a Gaussian to each of the spot in the specified channel. The resulting data tree will appear something like this with fitted data nodes for the intron and exon channels specified
 
-
+![FittedNodes.png](https://bitbucket.org/repo/gRe7Bo/images/1360309494-FittedNodes.png)
 
 ## The GUI ##
 ![Screen Shot 2015-06-19 at 2.42.26 PM.png](https://bitbucket.org/repo/gRe7Bo/images/2289060899-Screen%20Shot%202015-06-19%20at%202.42.26%20PM.png)
