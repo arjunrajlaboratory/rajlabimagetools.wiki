@@ -100,6 +100,7 @@ for i = 1:numberOfObjects
     else
         GenemRNAintensity = [GenemRNAintensity,0];
     end
+    iterator.goToNextObject;
 end
 
 BigTable = table(ArrayNumbers’, objectNumbers’, GeneExonSpots’, GeneIntronSpots’, ...
