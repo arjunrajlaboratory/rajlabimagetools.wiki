@@ -37,6 +37,55 @@ dataAdder = improc2.processing.DataAdder();
 dataAdder.addDataToObject(improc2.nodeProcs.SNPColocalizerData(snpMap), snpMap.channels, 'snpColoc');
 dataAdder.repeatForAllObjectsAndQuit();
 
-improc2.processing.updateAll(collection);
+improc2.processing.updateAll();
 ```
+
+Congratulations! You are done. You can now extract the data any way you want and analyze it as you will. For your convenience, a sample script below loops through all objects to create a MATLAB table that can be readily exported to R for your convenience. 
+
+```
+tools = improc2.launchImageObjectTools(collection);
+
+
+cellCounts = [];
+tools.iterator.goToFirstObject
+cellID = 1;
+
+alexaAll = []; 
+cyAll = [];
+tmrAll = [];
+
+while(tools.iterator.continueIteration)
+    results = tools.objectHandle.getData('snpColoc');
+    
+    alexa = struct2table(results.data.alexa);
+    alexa.cellID = ones(height(alexa),1) * cellID;
+    cy = struct2table(results.data.cy);
+    cy.cellID = ones(height(cy),1) * cellID;
+    tmr = struct2table(results.data.tmr);
+    tmr.cellID = ones(height(tmr),1) * cellID;
+    
+    if isempty(alexaAll)
+    alexaAll = alexa;
+    else
+    alexaAll = vertcat(alexaAll, alexa);
+    end
+    
+    if isempty(cyAll)
+    cyAll = cy;
+    else
+    cyAll = vertcat(cyAll, cy);
+    end
+    
+    if isempty(tmrAll)
+        tmrAll = tmr; 
+    else
+    tmrAll = vertcat(tmrAll, tmr);
+    end
+    
+    tools.iterator.goToNextObject;
+    cellID = cellID + 1;
+end
+
+```
+
 
