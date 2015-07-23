@@ -23,6 +23,8 @@ $ hg update
 
 * [Bundled GUIs](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/IncludedGUIs)
 
+* [SNP FISH Guide] (https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/SNPFISH%20Colocalization%20User%20Guide)
+
 
 # Compatibility
 
