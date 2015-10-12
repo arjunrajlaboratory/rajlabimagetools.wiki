@@ -34,7 +34,7 @@ Add the SNPColocalizer in the same way the Gaussian fitter is added- note that i
 
 ```
 dataAdder = improc2.processing.DataAdder();
-dataAdder.addDataToObject(improc2.nodeProcs.SNPColocalizerData(snpMap), snpMap.channels, 'snpColoc');
+dataAdder.addDataToObject(improc2.nodeProcs.SNPColocalizer(snpMap), snpMap.channels, 'snpColoc');
 dataAdder.repeatForAllObjectsAndQuit();
 
 improc2.processing.updateAll();
@@ -43,7 +43,7 @@ improc2.processing.updateAll();
 Congratulations! You are done. You can now extract the data any way you want and analyze it as you will. For your convenience, a sample script below loops through all objects to create a MATLAB table that can be readily exported to R for your convenience. 
 
 ```
-tools = improc2.launchImageObjectTools(collection);
+tools = improc2.launchImageObjectTools();
 
 
 cellCounts = [];
