@@ -1,6 +1,6 @@
 This guide will quickly detail the steps needed to perform SNP-FISH colocalization.
 
-1) First, segment and threshold your images as typical. See [Worked Example].(https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
+1) First, segment and threshold your images as typical. See [Worked Example.](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
 
 # Gaussian Fitting
 
