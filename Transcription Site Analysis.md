@@ -134,13 +134,7 @@ where:
 
 - typeTxnSite can either be 'exonintron' (for colocalized transcription sites), or 'exononly' (for exon only transcription sites)
 
-- varargin: 
-
->For exonintron txn sites, provide the exon channel and intron channel node names and the third and fourth inputs respectively (these need to be strings!).
-
->For exononly txn sites, provide the exon channel node name as the third input.
-
->After the channel node names, you can pass a string 'getClickedPoints' as the next input if you want the actual clicked points to be included in the output table. In the absense of this input, the extractor will only output the coordinates of the closest exon to the clicked point as identified by the processor.
+- varargin: The third and fourth inputs need to be the exon channel name and intron channel name (although the intron channel name is only needed if the user wants to extract exononly data). The channel names should be strings with the conventional name for dye colors (‘alexa’, ‘tmr’, ‘cy’, ‘nir’, ‘gfp’). After the channel names, the user has an option to provide 'getClickedPoints' as the last input in order to include the coordinates of the actual user clicked points in the output table along with the exon and intron coordinates.
 
 Example: 
 
