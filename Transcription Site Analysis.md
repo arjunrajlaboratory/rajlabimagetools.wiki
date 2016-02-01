@@ -22,8 +22,19 @@ When called, it will begin fitting a Gaussian to each of the spot in the specifi
 ## The GUI ##
 ![Screen Shot 2015-06-19 at 2.42.26 PM.png](https://bitbucket.org/repo/gRe7Bo/images/2289060899-Screen%20Shot%202015-06-19%20at%202.42.26%20PM.png)
 
-Most of buttons are fairly intuitive. The intron/exon adjust boxes take number inputs and adjust the brightness of one relative to the other. To select a transcription site simply click on the image at a point near the site. The GUI will automatically locate the nearest exon and intron spot, draw a circle around the exon spot, and will use the exon spot as a guide to check if the intron spot colocalizes. The command window will let you know how many of your spots are colocalized. If there are no intron spots above the manually set threshold, the command window will inform you that there are no intron spots. In the transcription site data node are the x-y coordinates of each selected intron and exon spot, the amplitude of the fitted gaussian (which corresponds to the intensity of the spot in arbitrary units) and the coordinates and amplitude of colocalized spots. The colocalized data is just the subset of data stored in exons that also colocalized with the intron data. After manually checking each image object the data tree will look like this. 
+Most of buttons are fairly intuitive. The intron/exon adjust boxes take number inputs and adjust the brightness of one relative to the other. To select a transcription site simply click on the image at a point near the site. The GUI will automatically locate the nearest exon and intron spot, draw a circle around the exon spot, and will use the exon spot as a guide to check if the intron spot colocalizes. The command window will let you know how many of your spots are colocalized. If there are no intron spots above the manually set threshold, the command window will inform you that there are no intron spots (please check below for the per click feedback that the GUI provides). In the transcription site data node are the x-y coordinates of each selected intron and exon spot, the amplitude of the fitted gaussian (which corresponds to the intensity of the spot in arbitrary units) and the coordinates and amplitude of colocalized spots. The colocalized data is just the subset of data stored in exons that also colocalized with the intron data. After manually checking each image object the data tree will look like this. 
 ![Screen Shot 2015-06-22 at 9.18.20 AM.png](https://bitbucket.org/repo/gRe7Bo/images/2597489862-Screen%20Shot%202015-06-22%20at%209.18.20%20AM.png)
+
+## Per Click Feedback ##
+Once the user clicks on a point on the image, three lines of text will appear in the command window of MATLAB:
+
+- “A total of _ spots added” #This line tells you how many spots have been identified as transcription sites and added by the user (every spot the user clicks on will be added to the node regardless of colocalization!). These spots’ data will be available for extraction later.
+
+- “A total of _ spots colocalized” #This line tell you how many of the spots added are colocalized according to the processor.
+
+- “This spot is/is not colocalized” #This line tells you whether the last spot you clicked on is colocalized or not.
+
+Every click will yield this feedback for the user.
 ## The Data ##
 
 To examine the data, first launch the image object tools by the command:
@@ -108,5 +119,20 @@ BigTable = table(ArrayNumbers’, objectNumbers’, GeneExonSpots’, GeneIntron
 
 
 ```
+Alternatively, you can use the ExtractTxnSiteData function that is now part of the rajlabimagetools. Please update your rajlabimagetools folder using the "hg update" command to be able to use this function. This function should be used after the data has been processed using the TxnSites2 GUI. The table output that this function generates will contain number of spots, X-coordinates, Y-coordinates, and intensities of the exon channel and intron channel (optional), and the number and intensities of the identified transcription sites (either coloc or exononly). There is also an option to extract the exact points that the user clicked on while processing the data instead of the closest exon Xs and Ys. 
+
+The usage of the function is described below.
+ 
+Usage: ExtractTxnSiteData(outputMethod, typeTxnSite, varargin) where-
+-outputMethod can either be 'molten' or 'solid'
+-typeTxnSite can either be 'exonintron' (for colocalized transcription sites), or 'exononly' (for exon only transcription sites)
+-varargin: 
+> For exonintron txn sites, provide the exon channel and intron channel node names and the third and fourth inputs respectively (these need to be strings!).
+> For exononly txn sites, provide the exon channel node name as the third input.
+> After the channel node names, you can pass a string 'getClickedPoints' as the next input if you want the actual clicked points to be included in the output table. In the absense of this input, the extractor will only output the coordinates of the closest exon to the clicked point as identified by the processor.
+
+Example: 
+- ExtractTxnSiteData('molten', 'exonintron', 'alexa', 'tmr', 'getClickedPoints') will output a molten format table with the data from the alexatmr:TxnSites node, and the coordinates of the actual points that the user clicked.
+- ExtractTxnSiteData('solid', 'exononly', 'alexa') will output a solid format table with data from the node alexa:TxnSites.
 
 ***Note - the Gaussian fitter for improc2 uses the function im2double which scales the raw data as a fraction of the maximum possible value for uint16 inputs. The end result is that the intensity output is a scaled value and therefore to convert it back to an intensity value, you must multiply it by 2^16-1 
