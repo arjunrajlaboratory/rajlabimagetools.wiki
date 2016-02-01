@@ -123,7 +123,7 @@ Alternatively, you can use the ExtractTxnSiteData function that is now part of t
 
 The usage of the function is described below.
  
-Usage: ExtractTxnSiteData(outputMethod, typeTxnSite, varargin) where-
+Usage: ExtractTxnSiteData(outputMethod, typeTxnSite, varargin)
 -outputMethod can either be 'molten' or 'solid'
 -typeTxnSite can either be 'exonintron' (for colocalized transcription sites), or 'exononly' (for exon only transcription sites)
 -varargin: 
