@@ -123,7 +123,12 @@ Alternatively, you can use the ExtractTxnSiteData function that is now part of t
 
 The usage of the function is described below.
  
-Usage: ExtractTxnSiteData(outputMethod, typeTxnSite, varargin) where:
+Usage: 
+```
+#!Matlab
+ExtractTxnSiteData(outputMethod, typeTxnSite, varargin)
+```
+where:
 
 - outputMethod can either be 'molten' or 'solid'
 
@@ -131,16 +136,24 @@ Usage: ExtractTxnSiteData(outputMethod, typeTxnSite, varargin) where:
 
 - varargin: 
 
-> For exonintron txn sites, provide the exon channel and intron channel node names and the third and fourth inputs respectively (these need to be strings!).
+>For exonintron txn sites, provide the exon channel and intron channel node names and the third and fourth inputs respectively (these need to be strings!).
 
-> For exononly txn sites, provide the exon channel node name as the third input.
+>For exononly txn sites, provide the exon channel node name as the third input.
 
-> After the channel node names, you can pass a string 'getClickedPoints' as the next input if you want the actual clicked points to be included in the output table. In the absense of this input, the extractor will only output the coordinates of the closest exon to the clicked point as identified by the processor.
+>After the channel node names, you can pass a string 'getClickedPoints' as the next input if you want the actual clicked points to be included in the output table. In the absense of this input, the extractor will only output the coordinates of the closest exon to the clicked point as identified by the processor.
 
 Example: 
 
-- ExtractTxnSiteData('molten', 'exonintron', 'alexa', 'tmr', 'getClickedPoints') will output a molten format table with the data from the alexatmr:TxnSites node, and the coordinates of the actual points that the user clicked.
+```
+#!Matlab
+ExtractTxnSiteData('molten', 'exonintron', 'alexa', 'tmr', 'getClickedPoints')
+```
+will output a molten format table with the data from the alexatmr:TxnSites node, and the coordinates of the actual points that the user clicked.
 
-- ExtractTxnSiteData('solid', 'exononly', 'alexa') will output a solid format table with data from the node alexa:TxnSites.
+```
+#!Matlab
+ExtractTxnSiteData('solid', 'exononly', 'alexa')
+```
+will output a solid format table with data from the node alexa:TxnSites.
 
 ***Note - the Gaussian fitter for improc2 uses the function im2double which scales the raw data as a fraction of the maximum possible value for uint16 inputs. The end result is that the intensity output is a scaled value and therefore to convert it back to an intensity value, you must multiply it by 2^16-1 
