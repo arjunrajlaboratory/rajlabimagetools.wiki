@@ -145,4 +145,6 @@ end
 BigTable = table(ArrayNumbers’, objectNumbers’, GeneExonSpots’, GeneIntronSpots’, ...
    GeneTxnSites’, GeneTxnIntensity’, GenemRNAintensity’) 
 
+```
+
 ***Note - the Gaussian fitter for improc2 uses the function im2double which scales the raw data as a fraction of the maximum possible value for uint16 inputs. The end result is that the intensity output is a scaled value and therefore to convert it back to an intensity value, you must multiply it by 2^16-1 
