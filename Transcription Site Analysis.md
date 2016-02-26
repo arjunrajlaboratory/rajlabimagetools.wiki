@@ -58,6 +58,38 @@ tools.objectHandle.getData(‘alexatmr:TxnSites’)
 
 Below is a sample code to extract data to a large table
 
+```
+The ExtractTxnSiteData function that is now part of the rajlabimagetools can be used to extract txnsites data. Please update your rajlabimagetools folder using the "hg update" command to be able to use this function. This function should be used after the data has been processed using the TxnSites2 GUI. The table output that this function generates will contain number of spots, X-coordinates, Y-coordinates, and intensities of the exon channel and intron channel (optional), and the number and intensities of the identified transcription sites (either coloc or exononly). There is also an option to extract the exact points that the user clicked on while processing the data instead of the closest exon Xs and Ys. 
+
+The usage of the function is described below.
+ 
+Usage: 
+```
+#!Matlab
+ExtractTxnSiteData(outputMethod, typeTxnSite, varargin)
+```
+where:
+
+- outputMethod can either be 'molten' or 'solid'
+
+- typeTxnSite can either be 'exonintron' (for colocalized transcription sites), or 'exononly' (for exon only transcription sites)
+
+- varargin: The third and fourth inputs need to be the exon channel name and intron channel name (although the intron channel name is only needed if the user wants to extract exononly data). The channel names should be strings with the conventional name for dye colors (‘alexa’, ‘tmr’, ‘cy’, ‘nir’, ‘gfp’). After the channel names, the user has an option to provide 'getClickedPoints' as the last input in order to include the coordinates of the actual user clicked points in the output table along with the exon and intron coordinates.
+
+Example: 
+
+```
+#!Matlab
+ExtractTxnSiteData('molten', 'exonintron', 'alexa', 'tmr', 'getClickedPoints')
+```
+will output a molten format table with the data from the alexatmr:TxnSites node, and the coordinates of the actual points that the user clicked.
+
+```
+#!Matlab
+ExtractTxnSiteData('solid', 'exononly', 'alexa')
+```
+will output a solid format table with data from the node alexa:TxnSites.
+
 
 ```
 #!Matlab
@@ -116,38 +148,5 @@ end
 
 BigTable = table(ArrayNumbers’, objectNumbers’, GeneExonSpots’, GeneIntronSpots’, ...
    GeneTxnSites’, GeneTxnIntensity’, GenemRNAintensity’) 
-
-
-```
-Alternatively, you can use the ExtractTxnSiteData function that is now part of the rajlabimagetools. Please update your rajlabimagetools folder using the "hg update" command to be able to use this function. This function should be used after the data has been processed using the TxnSites2 GUI. The table output that this function generates will contain number of spots, X-coordinates, Y-coordinates, and intensities of the exon channel and intron channel (optional), and the number and intensities of the identified transcription sites (either coloc or exononly). There is also an option to extract the exact points that the user clicked on while processing the data instead of the closest exon Xs and Ys. 
-
-The usage of the function is described below.
- 
-Usage: 
-```
-#!Matlab
-ExtractTxnSiteData(outputMethod, typeTxnSite, varargin)
-```
-where:
-
-- outputMethod can either be 'molten' or 'solid'
-
-- typeTxnSite can either be 'exonintron' (for colocalized transcription sites), or 'exononly' (for exon only transcription sites)
-
-- varargin: The third and fourth inputs need to be the exon channel name and intron channel name (although the intron channel name is only needed if the user wants to extract exononly data). The channel names should be strings with the conventional name for dye colors (‘alexa’, ‘tmr’, ‘cy’, ‘nir’, ‘gfp’). After the channel names, the user has an option to provide 'getClickedPoints' as the last input in order to include the coordinates of the actual user clicked points in the output table along with the exon and intron coordinates.
-
-Example: 
-
-```
-#!Matlab
-ExtractTxnSiteData('molten', 'exonintron', 'alexa', 'tmr', 'getClickedPoints')
-```
-will output a molten format table with the data from the alexatmr:TxnSites node, and the coordinates of the actual points that the user clicked.
-
-```
-#!Matlab
-ExtractTxnSiteData('solid', 'exononly', 'alexa')
-```
-will output a solid format table with data from the node alexa:TxnSites.
 
 ***Note - the Gaussian fitter for improc2 uses the function im2double which scales the raw data as a fraction of the maximum possible value for uint16 inputs. The end result is that the intensity output is a scaled value and therefore to convert it back to an intensity value, you must multiply it by 2^16-1 
