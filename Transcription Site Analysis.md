@@ -54,6 +54,7 @@ The data values can be obtained through the command
 tools.objectHandle.getData(‘alexatmr:TxnSites’)
 %Note - change ‘alexatmr’ to exon channel followed by intron channel. If there are only exons, the node is labeled with only the exon channel, i.e. ‘alexa:TxnSites’
 ```
+## Data Extraction ##
 
 The ExtractTxnSiteData function that is now part of the rajlabimagetools can be used to extract txnsites data. Please update your rajlabimagetools folder using the "hg update" command to be able to use this function. This function should be used after the data has been processed using the TxnSites2 GUI. The table output that this function generates will contain number of spots, X-coordinates, Y-coordinates, and intensities of the exon channel and intron channel (optional), and the number and intensities of the identified transcription sites (either coloc or exononly). There is also an option to extract the exact points that the user clicked on while processing the data instead of the closest exon Xs and Ys. 
 
@@ -86,7 +87,9 @@ ExtractTxnSiteData('solid', 'exononly', 'alexa')
 ```
 will output a solid format table with data from the node alexa:TxnSites.
 
+## Old Extractor ##
 
+Alternatively, the following chunk of code can be used to extract data in a solid format table. This was Andrew's (?) old code.
 ```
 #!Matlab
 
