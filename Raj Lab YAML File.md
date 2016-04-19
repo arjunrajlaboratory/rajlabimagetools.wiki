@@ -1,6 +1,6 @@
 # What is YAML?
 
-[YAML] (https://en.wikipedia.org/wiki/YAML) stands for YAML is a markup language, in the typical recursive naming fashion. Essentially, it is a way of structuring text files in a standard way, so that an object structure is readily readable by most programming languages (including R, MATLAB, and Python) when using a YAML interpreter. When importing yaml files, the data in that file will automatically be put into a struct or list with a predefined structure that can then be used for querying or analysis. The advantage of YAML is that it is simultaneously easily human readable (which many markup languages are not) and machine readable, making it ideal for the sort of documentation that we do for our imaging experiments. 
+[YAML](https://en.wikipedia.org/wiki/YAML) stands for YAML is a markup language, in the typical recursive naming fashion. Essentially, it is a way of structuring text files in a standard way, so that an object structure is readily readable by most programming languages (including R, MATLAB, and Python) when using a YAML interpreter. When importing yaml files, the data in that file will automatically be put into a struct or list with a predefined structure that can then be used for querying or analysis. The advantage of YAML is that it is simultaneously easily human readable (which many markup languages are not) and machine readable, making it ideal for the sort of documentation that we do for our imaging experiments. 
 
 
 # How to use YAML with Raj lab analysis? 
