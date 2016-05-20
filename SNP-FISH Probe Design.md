@@ -1,5 +1,4 @@
 
-
 This directory has has 5 python files in it for probe design.
 
 design.py
@@ -10,7 +9,7 @@ These three files are libraries that will be drawn on for the SNP design. The ot
 
 Designing using makeProbesFromFasta.py 
 
-In general, I recommend makeProbesFromFasta.py, as this has a bit nicer booking and runs off a fasta file for your gene of choice as well as a SNPList file, whose format is seen in the example SNPList_mEvc.txt file shown in the accompanying directory. The SNPList file contains 5 columns and each row represents a single SNP to design against. The first column is the gene name (should be the same name as in the gene’s corresponding fasta file), the second column shows the WILDTYPE allele, the third column shows the MUTANT allele, the fourth column shows the genomic coordinate (MAKE SURE YOUR FASTA FILE and YOUR SNP’s GENOMIC COORDINATES ARE THE SAME BUILD). SNP_ID is a table that you make to identify each SNP in your probe (we recommend something like geneName_SNP1, geneName_SNP2, etc…)
+In general, I recommend makeProbesFromFasta.py, as this has a bit nicer looking and runs off a fasta file for your gene of choice as well as a SNPList file, whose format is seen in the example SNPList_mEvc.txt file shown in the accompanying directory. The SNPList file contains 5 columns and each row represents a single SNP to design against. The first column is the gene name (should be the same name as in the gene’s corresponding fasta file), the second column shows the WILDTYPE allele, the third column shows the MUTANT allele, the fourth column shows the genomic coordinate (MAKE SURE YOUR FASTA FILE and YOUR SNP’s GENOMIC COORDINATES ARE THE SAME BUILD). SNP_ID is a table that you make to identify each SNP in your probe (we recommend something like geneName_SNP1, geneName_SNP2, etc…)
 
 Open makeProbesFromFasta.py, under the section titled Input Files, make sure you put the names of the SNPLIST and the name of your desired output file. (Note the SNPLIST and corresponding fasta files need to be in this directory).
 
