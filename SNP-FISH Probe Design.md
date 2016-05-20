@@ -1,11 +1,29 @@
+# Overview
 
-This directory has has 5 python files in it for probe design.
+SNP-FISH Probes are designed to maximize the discriminatory power between two single nucleotide differences. For a given SNP target, however, the location and the flanking nucleotides are fixed, leaving relatively few design parameters that can be varied. The two parameters that the subsequent scripts optimizes are the oligonucleotide probe length and mask probe length. By calculating binding strength based on the the free energy of base sequences, the following code tries to ensure the maximal theoretical discriminatory power between the two SNPs. For all designs, the SNP will reside on the 5th base position from the 5' end of the designed oligonucleotide.
 
+
+This design software makes the following assumptions:
+1) SNPs located sufficiently far from intron-exon junctions such that oligonucleotide probe will not cross it. (typically > 30 bases)
+2) There is only 1 single nucleotide difference over the ~ 30 bases that the probe covers.
+
+If either of these assumptions fail, then the code will not work properly. If these assumptions fail and you are set designing probes for that SNP, you can always manually design probes by taking an ~ 30 base pair region including the SNP(s). We think that optimizing these thermodynamic parameters matters, but the truth is that every probe will require empirical validation and a manual design may work as well or better than the automated design. 
+
+
+# Design Code
+
+The SNP-FISH Probe Design directory has has 6 python files in it for probe design. We will discuss them now. 
+
+
+## Design Library Files
 design.py
 fasta.py
 thermo.py
+seq.py
 
-These three files are libraries that will be drawn on for the SNP design. The other two files: makeProbesFromFasta.py and makeProbesfromSeq.py are the actually scripts that you need to modify and run in order to perform the SNP design. In order to modify these scripts, you will need a python editor of choice. When designing SNP probes you will run either makeProbesFromFasta.py or makeProbesfromSeq.py. 
+These four files are libraries that will be drawn on for the SNP design. The other two files: makeProbesFromFasta.py and makeProbesfromSeq.py are the actually scripts that you need to modify and run in order to perform the SNP design.
+
+In order to modify these scripts, you will need a python editor of choice. When designing SNP probes you will run either makeProbesFromFasta.py or makeProbesfromSeq.py. **Python note: These scripts were written under Python 2.7*. There may be compatibility issues if you run them using Python 3. 
 
 Designing using makeProbesFromFasta.py 
 
