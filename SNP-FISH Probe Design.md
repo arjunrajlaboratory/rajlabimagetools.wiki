@@ -41,6 +41,8 @@ The SNPList file contains 5 columns and each row represents a single SNP to desi
 
 Open makeProbesFromFasta.py, under the section titled Input Files, make sure you put the names of the SNPLIST and the name of your desired output file. (Note the SNPLIST and corresponding fasta files need to be in this directory).
 
+![makeProbesExample_screen.jpg](https://bitbucket.org/repo/gRe7Bo/images/2507782474-makeProbesExample_screen.jpg)
+
 You can then run the design by navigating to this directory using the terminal and using the command: 
 
 
@@ -50,9 +52,43 @@ You can then run the design by navigating to this directory using the terminal a
 python makeProbesFromFasta.py
 ```
 
-As a note, some SNPs may throw an error where the sequence index is about of bounds. This is likely because the SNP lies too close to an intron-exon junction for a proper probe design. We usually just don’t try to design against these SNPs, so you can delete that row from your SNPLIST table. If you really are set on that SNP for a specific biological question, you will have to try a non-standard design that this code does not support. 
+
+This should output a series of thermodynamic parameters in the terminal window for each SNP-Mask pair that is designed, looking something like:
+
+
+```
+#!bash
+
+mEvc-WT-mEvc_SNP1
+Target RNA: TCAGCCTGAATAAAGAGTTCTACTCCAGG
+Probe: ctggagtagaactctttattcaggctg; 27bp
+Mask: cagcctgaataaagagttctac; 22bp
+Toehold ctgga -3.44 kcal/mol
+delta delta G = -7.37 kcal/mol
+delta G RNA/DNA = -29.05 kcal/mol
+```
+
+If you would like to save these parameters, feel free to pipe the output to a textfile with a name of your choosing. As a note, some SNPs may throw an error where the sequence index is about of bounds. This is likely because the SNP lies too close to an intron-exon junction for a proper probe design. We usually just don’t try to design against these SNPs, so you can delete that row from your SNPLIST table. If you really are set on that SNP for a specific biological question, you will have to try a non-standard design that this code does not support.
+
+The output file should look like the example shown below, with every row corresponding to a SNP probe and a mask probe. Each SNP probe will be replicated in triplicate as it will have three possible mask lengths associated with it. We recommend order two (one of which is the middle length mask) as a starting point for the design.
+
+![SNPOUT_sample.jpg](https://bitbucket.org/repo/gRe7Bo/images/3880974746-SNPOUT_sample.jpg)
 
 
 # Designing using makeProbesFromSeq.py 
 
-If you do not have multiple SNPs and Fasta files, and instead have a 60 bp or so sequence that contains a SNP, you may find makeProbesFreSeq.py to be easier to use for your design needs. Here, instead of inputting the location of the SNPLIST File, you just input the actual WT and MUT sequences that contain the SNP of interest.
+If you do not have multiple SNPs and Fasta files, and instead have a 60 bp or so sequence that contains a SNP, you may find makeProbesFromSeq.py to be easier to use for your design needs. Here, instead of inputting the location of the SNPLIST File, you just input the actual WT and MUT sequences that contain the SNP of interest. This is highlighted in the sample image below.
+
+![makeProbesSeq_exampleT.jpg](https://bitbucket.org/repo/gRe7Bo/images/1070471803-makeProbesSeq_exampleT.jpg)
+
+
+Once you have properly edited the makeProbesFromSeq.py file, run it by navigating to its directory using the terminal and running the command:
+
+```
+#!python
+
+python makeProbesFromSeq.py
+```
+
+
+The output will be the same formatas with makeProbesFromFasta.py
