@@ -31,7 +31,7 @@ In order to modify these scripts, you will need a python editor of your choice. 
 
 When designing SNP probes you will run either makeProbesFromFasta.py or makeProbesfromSeq.py. **Python note: These scripts were written under Python 2.7*. There may be compatibility issues if you run them using Python 3. 
 
-For most design scenarios, I recommend makeProbesFromFasta.py, as the documentation is more thorough looking and it runs off a fasta file for your gene of choice as well as a SNPList file, whose format is seen in the example SNPList_mEvc.txt file shown in the accompanying directory.
+For most design scenarios, I recommend makeProbesFromFasta.py, as the documentation is more thorough looking and it runs off a fasta file for your gene of choice as well as a SNPList file, whose format is seen in the example SNPList_mEvc.txt file shown in the accompanying directory. To export FASTA files correctly, make sure you follow the Raj lab standards for exporting FASTA files from the UCSC genome browser for probe design. 
 
 ![SNPList .jpg](https://bitbucket.org/repo/gRe7Bo/images/661756292-SNPList%20.jpg)
 
