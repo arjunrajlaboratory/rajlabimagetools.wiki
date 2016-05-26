@@ -91,4 +91,4 @@ python makeProbesFromSeq.py
 ```
 
 
-The output will be the same formatas with makeProbesFromFasta.py
+The output will be the same format as with makeProbesFromFasta.py
