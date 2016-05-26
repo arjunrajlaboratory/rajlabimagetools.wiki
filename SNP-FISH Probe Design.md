@@ -10,7 +10,7 @@ This design software makes the following assumptions:
 If either of these assumptions fail, then the code will not work properly. If these assumptions fail and you are set designing probes for that SNP, you can always manually design probes by taking an ~ 30 base pair region including the SNP(s). We think that optimizing these thermodynamic parameters matters, but the truth is that every probe will require empirical validation and a manual design may work as well or better than the automated design. 
 
 
-# Design Code
+# Design Code Libraries
 
 The SNP-FISH Probe Design directory has has 6 python files in it for probe design. We will discuss them now. 
 
@@ -20,15 +20,24 @@ fasta.py
 thermo.py
 seq.py
 
-These four files are libraries that will be drawn on for the SNP design. The other two files: makeProbesFromFasta.py and makeProbesfromSeq.py are actually the scripts that you need to modify and run in order to perform the SNP design.
+These four files are libraries that will be drawn on for the SNP design. In the repository, you will also see versions of these files ending in .pyc. These are already python compiled versions and you can just ignore these. 
 
-In order to modify these scripts, you will need a python editor of your choice. If you are a mac user, TextWrangler works well. 
+
+# Inputting the Design
+
+The other two files: makeProbesFromFasta.py and makeProbesfromSeq.py are actually the scripts that you need to modify and run in order to perform the SNP design. In this example repository, the design will be for the mouse gene Evc. 
+
+In order to modify these scripts, you will need a python editor of your choice. If you are a mac user, TextWrangler works well. For the example shown below, we will be going through design using a mac.
 
 When designing SNP probes you will run either makeProbesFromFasta.py or makeProbesfromSeq.py. **Python note: These scripts were written under Python 2.7*. There may be compatibility issues if you run them using Python 3. 
 
 For most design scenarios, I recommend makeProbesFromFasta.py, as the documentation is more thorough looking and it runs off a fasta file for your gene of choice as well as a SNPList file, whose format is seen in the example SNPList_mEvc.txt file shown in the accompanying directory.
 
- The SNPList file contains 5 columns and each row represents a single SNP to design against. The first column is the gene name (should be the same name as in the gene’s corresponding fasta file), the second column shows the WILDTYPE allele, the third column shows the MUTANT allele, the fourth column shows the genomic coordinate (MAKE SURE YOUR FASTA FILE and YOUR SNP’s GENOMIC COORDINATES ARE THE SAME BUILD). SNP_ID is a table that you make to identify each SNP in your probe (we recommend something like geneName_SNP1, geneName_SNP2, etc…)
+![SNPList .jpg](https://bitbucket.org/repo/gRe7Bo/images/661756292-SNPList%20.jpg)
+
+
+
+The SNPList file contains 5 columns and each row represents a single SNP to design against. The first column is the gene name (should be the same name as in the gene’s corresponding fasta file), the second column shows the WILDTYPE allele, the third column shows the MUTANT allele, the fourth column shows the genomic coordinate (MAKE SURE YOUR FASTA FILE and YOUR SNP’s GENOMIC COORDINATES ARE THE SAME BUILD). SNP_ID is a table that you make to identify each SNP in your probe (we recommend something like geneName_SNP1, geneName_SNP2, etc…)
 
 Open makeProbesFromFasta.py, under the section titled Input Files, make sure you put the names of the SNPLIST and the name of your desired output file. (Note the SNPLIST and corresponding fasta files need to be in this directory).
 
