@@ -2,6 +2,10 @@ This guide will quickly detail the steps needed to perform SNP-FISH colocalizati
 
 1) First, segment and threshold your images as typical. See [Worked Example.](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
 
+# YAML Files
+
+You will need to make a YAML file with your experimental details and have this in your data directory. See the [YAML Guide](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Raj%20Lab%20YAML%20File) for more information. 
+
 # Gaussian Fitting
 
 In order to be precise, SNP-FISH requires sub-pixel resolution of the centroid of the RNA spot so that colocalization can be as precise as possible. So, the next thing to do is to add a Gaussian fitting processor the image objects. 
@@ -16,7 +20,7 @@ Once your image objects have completed the gaussian fitting, you are ready to cr
 
 3) Creating the snpMap.
 
-The snpMap is a custom struct that tells the SNP Colocalizer the your experimental design. It consists of two fields, snpMap.names and snpMap.channels, as shown in the example below.
+The snpMap is a custom struct that tells the SNP Colocalizer the your experimental design. It consists of two fields, snpMap.names and snpMap.channels, as shown in the example below. 
 
 ``` 
 snpMap.channels = {'alexa', 'tmr', 'cy'};
@@ -25,6 +29,9 @@ snpMap.names = {GUIDE NAME, ...
                 MUT ALLELE,};
 
 ```
+
+
+Ideally, instead of hard coding this, you will load it from the YAML file. See the worked example at the bottom of this script. 
 
 The SNPMap pairs the channels with the corresponding names of the probes tested in your experiment, the order of the two SNP probes does not matter, but the first entry in the SNPMap should always be the guide probe. 
 
@@ -40,9 +47,55 @@ dataAdder.repeatForAllObjectsAndQuit();
 improc2.processing.updateAll();
 ```
 
-Congratulations! You are done. You can now extract the data any way you want and analyze it as you will. For your convenience, a sample script below loops through all objects to create a MATLAB table that can be readily exported to R for your convenience. 
+Congratulations! You are done. You can now extract the data any way you want and analyze it as you will. For your convenience, a sample script below shows all steps and can be used for your convenience. 
 
 ```
+%% Worked Example Sample Analysis Script
+
+% This sample contains a sample SNP FISH gene with two alleles.
+% The gene in this case is Dusp6 in a mouse embryonic fibroblast.
+% The guide probe is in the gfp wavelength, and the two alleles are
+% in the Cy3 and Cy5 wavelengths. This sample was selected because you 
+% can observe transcriptional bursting from both alleles, one colocalizing
+% with one allele and the other with the other. 
+
+%% Read YAML FILE
+expData = ReadYaml('readme.yaml');
+
+
+
+%% Sample snpMap Definition
+snpMap.channels = {'gfp', 'tmr', 'cy'};
+snpMap.names = {expData.channels.gfp.probe, ...
+                'expData.channels.tmr.probe', ...
+                'expData.channels.cy.probe',};
+
+%% Gaussian Fitting
+
+dataAdder = improc2.processing.DataAdder();
+unprocessedFittedData = improc2.nodeProcs.TwoStageSpotFitProcessedData();
+
+dataAdder.addDataToObject(unprocessedFittedData, 'gfp', 'gfp:Fitted')
+dataAdder.addDataToObject(unprocessedFittedData, 'tmr', 'tmr:Fitted')
+dataAdder.addDataToObject(unprocessedFittedData, 'cy', 'cy:Fitted')
+
+dataAdder.repeatForAllObjectsAndQuit();
+
+improc2.processing.updateAll()
+
+
+%% Perform SNP Colocalization
+
+dataAdder = improc2.processing.DataAdder();
+dataAdder.addDataToObject(improc2.nodeProcs.SNPColocalizerData(snpMap, ...
+    'finalDistance', 1.5, 'initialDistance', 3.0), snpMap.channels, 'snpColoc');
+dataAdder.repeatForAllObjectsAndQuit();
+
+improc2.processing.updateAll();
+
+
+%% Create MOLTEN Data tables for Export
+
 tools = improc2.launchImageObjectTools();
 
 
@@ -50,24 +103,24 @@ cellCounts = [];
 tools.iterator.goToFirstObject
 cellID = 1;
 
-alexaAll = []; 
+guideAll = []; 
 cyAll = [];
 tmrAll = [];
 
 while(tools.iterator.continueIteration)
     results = tools.objectHandle.getData('snpColoc');
     
-    alexa = struct2table(results.data.alexa);
-    alexa.cellID = ones(height(alexa),1) * cellID;
+    guide = struct2table(results.data.gfp);
+    guide.cellID = ones(height(guide),1) * cellID;
     cy = struct2table(results.data.cy);
     cy.cellID = ones(height(cy),1) * cellID;
     tmr = struct2table(results.data.tmr);
     tmr.cellID = ones(height(tmr),1) * cellID;
     
-    if isempty(alexaAll)
-    alexaAll = alexa;
+    if isempty(guideAll)
+    guideAll = guide;
     else
-    alexaAll = vertcat(alexaAll, alexa);
+    guideAll = vertcat(guideAll, guide);
     end
     
     if isempty(cyAll)
@@ -85,6 +138,11 @@ while(tools.iterator.continueIteration)
     tools.iterator.goToNextObject;
     cellID = cellID + 1;
 end
+
+
+%% Export to CSV
+
+writetable(guideAll, 'sample_SNPFISH_genetable.csv')
 
 ```
 
