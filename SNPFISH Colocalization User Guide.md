@@ -49,6 +49,9 @@ improc2.processing.updateAll();
 
 Congratulations! You are done. You can now extract the data any way you want and analyze it as you will. For your convenience, a sample script below shows all steps and can be used for your convenience. 
 
+
+5) Sample Code
+
 ```
 %% Worked Example Sample Analysis Script
 
