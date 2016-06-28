@@ -67,9 +67,31 @@ The above represents a bare-bones example of a readMe.yaml file.  Essentially, a
 
 YAML file are most easily edited using textwrangler for our typical Raj lab mac user. One important note is to never use tabs in YAML files, only spaces, as this will lead to an error with the YAML parser. 
 
+# Using a YAML File
+
+## In MATLAB
+
+Rajlabimagetools contains a open source library for parsing MATLAB. If your version does not, please download the most recent version from the bitbucket. Once the YAML library is in your path, you can read a YAML file with the following code:
+
+```
+expData = ReadYaml('YAML PATH HERE');
+```
+
+## In R
+
+Yaml is a standard library that you can search for on CRAN using the libraries tab in R studio. Simply search for it, download it, and then when you are starting a new script, make sure to invoke it by using:
 
 
- 
+```
+library(yaml)
+```
 
 
+To with the library loaded, you can read in a YAML file file with the following code:
+
+```
+yaml.load_file(yaml.dir)
+```
+
+See the R Plotting Scripts wiki for more R help or the SNP FISH Analysis wiki for more MATLAB help and context using YAML files. 
 
