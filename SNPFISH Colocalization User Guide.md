@@ -67,8 +67,8 @@ expData = ReadYaml('readme.yaml');
 %% Sample snpMap Definition
 snpMap.channels = {'gfp', 'tmr', 'cy'};
 snpMap.names = {expData.channels.gfp.probe, ...
-                'expData.channels.tmr.probe', ...
-                'expData.channels.cy.probe',};
+                expData.channels.tmr.probe, ...
+                expData.channels.cy.probe,};
 
 %% Gaussian Fitting
 
