@@ -149,4 +149,22 @@ writetable(guideAll, 'sample_SNPFISH_genetable.csv')
 
 ```
 
+6) Visually inspect colocalized SNPs with SNPspotInspector
 
+After you've completed spot colocalization, now it's time to convince yourself that the colocalizations you're detecting are real! Pick a few random cells from your dataset and note their array and object numbers. For example, in this example dataset, we're considering array 5, object 3. Navigate to your data folder and proceed:
+
+Get the objectHandle for a cell to inspect
+```
+
+dataFiles = improc2.utils.ImageObjectDataFiles();
+onDisk = improc2.utils.FileBasedImageObjectArrayCollection(dataFiles);
+collection = improc2.utils.loadCollectionIntoMemory(onDisk);
+
+tools = improc2.launchImageObjectTools(onDisk);
+
+
+tools = improc2.launchImageObjectTools;
+tools.navigator.tryToGoToArray(5);
+tools.navigator.tryToGoToObj(3);
+
+```
