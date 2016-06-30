@@ -182,8 +182,9 @@ SNPspotInspector(objectHandle, 15, snpNode) % the middle arg is the z plane init
 
 ```
 
-![Screen Shot 2016-06-30 at 11.17.50 AM.png](https://bitbucket.org/repo/gRe7Bo/images/4137411780-Screen%20Shot%202016-06-30%20at%2011.17.50%20AM.png)
+![Screen Shot 2016-06-30 at 11.32.05 AM.png](https://bitbucket.org/repo/gRe7Bo/images/113148055-Screen%20Shot%202016-06-30%20at%2011.32.05%20AM.png)
 
 * Use the "Up Z" and "Down Z" buttons to navigate between planes. 
+* Use the magnifying glass icons on the tool panel to zoom in and out
 * Circles are bold when a called spot is most in focus in the viewed plane, and they are regular, or slimmer, when the spot is called but out of focus by one plane up or down.
 * Circles are overlaid on the guide and SNP channels when colocalized in the snpNode
