@@ -51,6 +51,8 @@ People who have made major contributions (thousands of lines of code) to past an
 
 * Matthew MacLean
 
+* Paul Ginart
+
 # Code from external sources:
 
 The handy function dlmcell.m written by Roland Pfister is included here but was originally obtained from the matlab file exchange at:
