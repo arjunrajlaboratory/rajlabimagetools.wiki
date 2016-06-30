@@ -178,6 +178,12 @@ Now identify the SNPColocalizer class node name that you want to inspect. For ex
 ```
 
 snpNode = 'snpColocF';
-SNPspotInspector(objectHandle, 15, snpNode) % the middle arg is the z-slice initially displayed. (It shouldn't be greater than the height of the stack.
+SNPspotInspector(objectHandle, 15, snpNode) % the middle arg is the z plane initially displayed. (It shouldn't be greater than the height of the stack.)
 
 ```
+
+![Screen Shot 2016-06-30 at 11.17.50 AM.png](https://bitbucket.org/repo/gRe7Bo/images/4137411780-Screen%20Shot%202016-06-30%20at%2011.17.50%20AM.png)
+
+* Use the "Up Z" and "Down Z" buttons to navigate between planes. 
+* Circles are bold when a called spot is most in focus in the viewed plane, and they are regular, or slimmer, when the spot is called but out of focus by one plane up or down.
+* Circles are overlaid on the guide and SNP channels when colocalized in the snpNode
