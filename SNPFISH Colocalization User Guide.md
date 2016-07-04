@@ -159,12 +159,6 @@ Get the objectHandle for a cell to inspect
 
 ```
 
-dataFiles = improc2.utils.ImageObjectDataFiles();
-onDisk = improc2.utils.FileBasedImageObjectArrayCollection(dataFiles);
-collection = improc2.utils.loadCollectionIntoMemory(onDisk);
-
-tools = improc2.launchImageObjectTools(onDisk);
-
 tools = improc2.launchImageObjectTools;
 tools.navigator.tryToGoToArray(5);
 tools.navigator.tryToGoToObj(3);
