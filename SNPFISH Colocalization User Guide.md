@@ -1,4 +1,4 @@
-[toc]
+[TOC]
 
 # Introduction
 This guide will quickly detail the steps needed to perform SNP-FISH colocalization. You can download a sample data set to play with here: [SNP FISH Example Data](https://bitbucket.org/arjunrajlaboratory/snpfish_worked_example/downloads)
