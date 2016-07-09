@@ -1,5 +1,7 @@
 A worked example of typical use using only data that is bundled together with the software.
 
+Contents:
+
 [TOC]
 
 # Setup
