@@ -141,4 +141,18 @@ objArrayNum,objNum,isGood,cy.RNACounts,alexa.RNACounts,tmr.RNACounts
 2,2,true,99,216,162
 ```
 
+# Visualizing the spot calls and locations in individual planes
+
+In order to visualize the spots you called on a plane by plane basis, you can use the spotInspector on a particular object and channel:
+
+```
+#!matlab
+>> tools = improc2.launchImageObjectTools;
+>> tools.navigator.tryToGoToArray(1);
+>> tools.navigator.tryToGoToObj(1)
+>> objectHandle = tools.objectHandle;
+>> spotInspector(objectHandle,'alexa');
+```
+![spotInspector.png](https://bitbucket.org/repo/gRe7Bo/images/1650524954-spotInspector.png)
+
 This concludes this worked example.
