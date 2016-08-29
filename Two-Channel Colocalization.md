@@ -3,7 +3,7 @@
 # Introduction
 Much of this page is adapted from the SNPFISH Colocalization Guide.
 
-This guide will quickly detail the steps needed to two-channel colocalization, e.g., for odds-evens experiments or for colocalization of a single channel with spot-like autofluorescence. You can download a sample data set to play with here: [Two-Channel Example Data](https://bitbucket.org/arjunrajlaboratory/snpfish_worked_example/downloads) TO EDIT
+This guide will quickly detail the steps needed to perform two-channel colocalization, e.g., for odds-evens experiments or for colocalization of a single channel with spot-like autofluorescence. You can download a sample data set to play with here: [Two-Channel Example Data](https://bitbucket.org/arjunrajlaboratory/snpfish_worked_example/downloads) TO EDIT
 
 1) First, segment and threshold your images as usual. See [Worked Example.](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
 
@@ -68,3 +68,37 @@ improc2.processing.updateAll();
 Congratulations! You are done. You can now extract the data any way you want and analyze it as you will. For your convenience, a sample script below shows the basic steps. 
 
 
+# Visual inspection of colocalized spots
+
+6) Using twoChannelSpotInspector
+
+After you've completed spot colocalization, now it's time to convince yourself that the colocalizations you're detecting are real! Pick a few random cells from your dataset and note their array and object numbers. For example, in this example dataset, we're considering EDIT HERE. Navigate to your data folder and proceed:
+
+Get the objectHandle for a cell to inspect
+
+```
+
+tools = improc2.launchImageObjectTools;
+tools.navigator.tryToGoToArray(5);
+tools.navigator.tryToGoToObj(3);
+
+objectHandle = tools.objectHandle;
+
+```
+
+Now identify the TwoChannelColocalizer class node name that you want to inspect. For example, in this dataset we're using a node named 'twoChan1'.
+
+```
+
+colocNode = 'twoChan1';
+twoChannelSpotnspector(objectHandle, colocNode)
+
+```
+
+EDIT IMAGE
+![Screen Shot 2016-06-30 at 11.32.05 AM.png](https://bitbucket.org/repo/gRe7Bo/images/113148055-Screen%20Shot%202016-06-30%20at%2011.32.05%20AM.png)
+
+* Use the "Up Z" and "Down Z" buttons to navigate between planes. 
+* Use the magnifying glass icons on the tool panel to zoom in and out
+* Circles are bold when a called spot is most in focus in the viewed plane, and they are regular, or slimmer, when the spot is called but out of focus by one plane up or down.
+* Circles are overlaid on the guide and SNP channels when colocalized in the snpNode
