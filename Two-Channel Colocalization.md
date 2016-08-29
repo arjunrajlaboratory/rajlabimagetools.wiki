@@ -19,4 +19,17 @@ In order to be precise, two-channel colocalization requires sub-pixel resolution
 
 2) Instantiating the Gaussian Fitter. You will need to fit two channels, one corresponding to each channel to be colocalized. In this example, we will work with spots in the alexa and gfp channels. The code below creates the gaussian fitting object, improc2.nodeProcs.TwoStageSpotFitProcessedData(), and adds it to all objects in your directory. The update all command actually runs these objects, which performs the fitting. (Note, this take can take several hours/overnight depending on your data-set size).
 
+```
+%% Add gaussian fitter
+
+dataAdder = improc2.processing.DataAdder();
+
+unprocessedFittedData = improc2.nodeProcs.TwoStageSpotFitProcessedData();
+
+dataAdder.addDataToObject(unprocessedFittedData, 'alexa', 'alexa:Fitted')
+dataAdder.addDataToObject(unprocessedFittedData, 'gfp', 'gfp:Fitted')
+
+dataAdder.repeatForAllObjectsAndQuit();
+improc2.processing.updateAll
+```
 
