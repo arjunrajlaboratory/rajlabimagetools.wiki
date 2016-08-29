@@ -43,7 +43,7 @@ The idMap is a custom struct that tells the TwoChannelColocalizer your experimen
 
 ``` 
 idMap.channels = {'alexa', 'cy'};
-idMap.names = {CHAN1 NAME, CHAN2 NAME}; % e.g., {'GRIA2odds', 'GRIA2evens'}
+idMap.names = {CHAN1 NAME, CHAN2 NAME}; % e.g., {'GRIA2evens', 'GRIA2odds'}
 
 ```
 
