@@ -150,7 +150,7 @@ Now identify the TwoChannelColocalizer class node name that you want to inspect.
 ```
 
 colocNode = 'twoChan2';
-twoChannelSpotnspector(objectHandle, colocNode)
+TwoChannelInspector(objectHandle, colocNode)
 
 ```
 
