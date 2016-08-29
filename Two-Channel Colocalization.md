@@ -3,7 +3,7 @@
 # Introduction
 Much of this page is adapted from the SNPFISH Colocalization Guide.
 
-This guide will quickly detail the steps needed to perform two-channel colocalization, e.g., for odds-evens experiments or for colocalization of a single channel with spot-like autofluorescence. You can download a sample data set to play with here: [Two-Channel Example Data](https://bitbucket.org/arjunrajlaboratory/snpfish_worked_example/downloads) TO EDIT
+This guide will quickly detail the steps needed to perform two-channel colocalization, e.g., for odds-evens experiments or for colocalization of a single channel with spot-like autofluorescence. You can download a sample data set to play with here: [Two-Channel Example Data](https://bitbucket.org/arjunrajlaboratory/twochannelcoloc_workedexample/downloads)
 
 1) First, segment and threshold your images as usual. See [Worked Example.](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
 
@@ -17,7 +17,7 @@ In order to be precise, two-channel colocalization requires sub-pixel resolution
 
 (Note, you may want to save all the commands in a script in your data directory so that you can know exactly what you did later). 
 
-2) Instantiating the Gaussian Fitter. You will need to fit two channels, one corresponding to each channel to be colocalized. In this example, we will work with spots in the alexa and gfp channels. The code below creates the gaussian fitting object, improc2.nodeProcs.TwoStageSpotFitProcessedData(), and adds it to all objects in your directory. The update all command actually runs these objects, which performs the fitting. (Note, this take can take several hours/overnight depending on your data-set size).
+2) Instantiating the Gaussian Fitter. You will need to fit two channels, one corresponding to each channel to be colocalized. In this example, we will work with spots in the alexa and cy channels. The code below creates the gaussian fitting object, improc2.nodeProcs.TwoStageSpotFitProcessedData(), and adds it to all objects in your directory. The update all command actually runs these objects, which performs the fitting. (Note, this take can take several hours/overnight depending on your data-set size).
 
 ```
 %% Add gaussian fitter
@@ -27,7 +27,7 @@ dataAdder = improc2.processing.DataAdder();
 unprocessedFittedData = improc2.nodeProcs.TwoStageSpotFitProcessedData();
 
 dataAdder.addDataToObject(unprocessedFittedData, 'alexa', 'alexa:Fitted')
-dataAdder.addDataToObject(unprocessedFittedData, 'gfp', 'gfp:Fitted')
+dataAdder.addDataToObject(unprocessedFittedData, 'cy', 'cy:Fitted')
 
 dataAdder.repeatForAllObjectsAndQuit();
 improc2.processing.updateAll
@@ -42,7 +42,7 @@ Once your image objects have completed the gaussian fitting, you are ready to cr
 The idMap is a custom struct that tells the TwoChannelColocalizer your experimental design. It consists of two fields, idMap.names and idMap.channels, as shown in the example below. 
 
 ``` 
-idMap.channels = {'alexa', 'gfp'};
+idMap.channels = {'alexa', 'cy'};
 idMap.names = {CHAN1 NAME, CHAN2 NAME}; % e.g., {'GRIA2odds', 'GRIA2evens'}
 
 ```
@@ -76,7 +76,7 @@ tools.iterator.goToFirstObject
 
 cellID = 1;
 alexaAll1 = []; 
-tmrAll1 = [];
+cyAll1 = [];
 
 while(tools.iterator.continueIteration)
 
@@ -87,9 +87,9 @@ while(tools.iterator.continueIteration)
 
         alexa.cellID = ones(height(alexa),1) * cellID;
 
-        tmr = struct2table(results.data.tmr);
+        cy = struct2table(results.data.tmr);
 
-        tmr.cellID = ones(height(tmr),1) * cellID;
+        cy.cellID = ones(height(tmr),1) * cellID;
 
  
 
@@ -106,11 +106,11 @@ while(tools.iterator.continueIteration)
 
         if isempty(tmrAll1)
 
-        tmrAll1 = tmr; 
+        cyAll1 = tmr; 
 
         else
 
-        tmrAll1 = vertcat(tmrAll1, tmr);
+        cyAll1 = vertcat(tmrAll1, tmr);
 
         end
 
@@ -129,7 +129,7 @@ summary(alexaAll1)
 
 6) Using twoChannelSpotInspector
 
-After you've completed spot colocalization, now it's time to convince yourself that the colocalizations you're detecting are real! Pick a few random cells from your dataset and note their array and object numbers. For example, in this example dataset, we're considering EDIT HERE. Navigate to your data folder and proceed:
+After you've completed spot colocalization, now it's time to convince yourself that the colocalizations you're detecting are real! Pick a few random cells from your dataset and note their array and object numbers. For example, in this example dataset, we're considering array 1, object 2. Navigate to your data folder and proceed:
 
 Get the objectHandle for a cell to inspect
 
@@ -159,4 +159,4 @@ twoChannelSpotnspector(objectHandle, colocNode)
 * Use the "Up Z" and "Down Z" buttons to navigate between planes. 
 * Use the magnifying glass icons on the tool panel to zoom in and out
 * Circles are bold when a called spot is most in focus in the viewed plane, and they are regular, or slimmer, when the spot is called but out of focus by one plane up or down.
-* Circles are overlaid on the guide and SNP channels when colocalized in the snpNode
+* Circles are overlaid on the corresponding CHAN1 and CHAN2 channels when colocalized in the colocNode
