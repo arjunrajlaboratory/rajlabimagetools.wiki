@@ -43,7 +43,7 @@ The idMap is a custom struct that tells the TwoChannelColocalizer your experimen
 
 ``` 
 idMap.channels = {'alexa', 'gfp'};
-idMap.names = {CHAN1 NAME, CHAN2 NAME}; % e.g., {'odds', 'evens'}
+idMap.names = {CHAN1 NAME, CHAN2 NAME}; % e.g., {'GRIA2odds', 'GRIA2evens'}
 
 ```
 
@@ -56,7 +56,7 @@ The idMap pairs the channels with the corresponding names of the probes tested i
 Add the TwoChannelColocalizer in the same way the Gaussian fitter is added--note that it requires the idMap. 
 
 ```
-twoChanLabel = 'twoChanColoc'; % this is the node label--it can be whatever you want
+twoChanLabel = 'twoChan2'; % this is the node label--it can be whatever you want
 
 dataAdder = improc2.processing.DataAdder();
 dataAdder.addDataToObject(improc2.nodeProcs.TwoChannelColocalizer(idMap), idMap.channels, twoChanLabel);
@@ -67,6 +67,63 @@ improc2.processing.updateAll();
 
 Congratulations! You are done. You can now extract the data any way you want and analyze it as you will. For your convenience, a sample script below shows the basic steps. 
 
+```
+%% Extract Two-channel colocalization
+
+tools = improc2.launchImageObjectTools();
+
+tools.iterator.goToFirstObject
+
+cellID = 1;
+alexaAll1 = []; 
+tmrAll1 = [];
+
+while(tools.iterator.continueIteration)
+
+    if(tools.annotations.getValue('isGood'))
+        results = tools.objectHandle.getData('twoChan2');
+
+        alexa = struct2table(results.data.alexa);
+
+        alexa.cellID = ones(height(alexa),1) * cellID;
+
+        tmr = struct2table(results.data.tmr);
+
+        tmr.cellID = ones(height(tmr),1) * cellID;
+
+ 
+
+        if isempty(alexaAll1)
+
+        alexaAll1 = alexa;
+
+        else
+
+        alexaAll1 = vertcat(alexaAll1, alexa);
+
+        end
+
+
+        if isempty(tmrAll1)
+
+        tmrAll1 = tmr; 
+
+        else
+
+        tmrAll1 = vertcat(tmrAll1, tmr);
+
+        end
+
+        tools.iterator.goToNextObject;
+        cellID = cellID + 1;
+        
+    else
+        tools.iterator.goToNextObject;
+    end
+end
+
+summary(alexaAll1)
+```
 
 # Visual inspection of colocalized spots
 
@@ -77,26 +134,27 @@ After you've completed spot colocalization, now it's time to convince yourself t
 Get the objectHandle for a cell to inspect
 
 ```
+arrayN = 1;
+objN = 2;
 
 tools = improc2.launchImageObjectTools;
-tools.navigator.tryToGoToArray(5);
-tools.navigator.tryToGoToObj(3);
+tools.navigator.tryToGoToArray(arrayN);
+tools.navigator.tryToGoToObj(objN);
 
 objectHandle = tools.objectHandle;
 
 ```
 
-Now identify the TwoChannelColocalizer class node name that you want to inspect. For example, in this dataset we're using a node named 'twoChan1'.
+Now identify the TwoChannelColocalizer class node name that you want to inspect. For example, in this dataset we're using a node named 'twoChan2'.
 
 ```
 
-colocNode = 'twoChan1';
+colocNode = 'twoChan2';
 twoChannelSpotnspector(objectHandle, colocNode)
 
 ```
 
-EDIT IMAGE
-![Screen Shot 2016-06-30 at 11.32.05 AM.png](https://bitbucket.org/repo/gRe7Bo/images/113148055-Screen%20Shot%202016-06-30%20at%2011.32.05%20AM.png)
+![Screen Shot 2016-08-29 at 4.39.24 PM.png](https://bitbucket.org/repo/gRe7Bo/images/4070079866-Screen%20Shot%202016-08-29%20at%204.39.24%20PM.png)
 
 * Use the "Up Z" and "Down Z" buttons to navigate between planes. 
 * Use the magnifying glass icons on the tool panel to zoom in and out
