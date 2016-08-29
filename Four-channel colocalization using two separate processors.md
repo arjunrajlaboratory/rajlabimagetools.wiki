@@ -11,7 +11,9 @@ Perform [SNP FISH processing](https://bitbucket.org/arjunrajlaboratory/rajlabima
 
 # Visual inspection of SNP-colocalized spots with a fourth channel
 
-Using FourColorSpotInspector
+Using FourColorSpotInspector:
+
+See some example data [here](https://bitbucket.org/arjunrajlaboratory/fourchannelcoloc_example/downloads). It has been fully processed as per the SNP FISH and Two-channel colocalization pipelines above.
 
 After you've completed spot colocalization, now it's time to convince yourself that the colocalizations you're detecting are real! Pick a few random cells from your dataset and note their array and object numbers. For example, in this example dataset, we're considering array 7, object 3. Navigate to your data folder and proceed:
 
