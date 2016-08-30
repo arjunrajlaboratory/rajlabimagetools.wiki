@@ -87,7 +87,7 @@ while(tools.iterator.continueIteration)
 
         alexa.cellID = ones(height(alexa),1) * cellID;
 
-        cy = struct2table(results.data.tmr);
+        cy = struct2table(results.data.cy);
 
         cy.cellID = ones(height(tmr),1) * cellID;
 
