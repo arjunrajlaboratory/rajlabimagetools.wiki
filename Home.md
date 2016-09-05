@@ -15,6 +15,10 @@ $ hg update
 
 # Documentation
 
+* [Installation instructions](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Installation)
+
+* [Worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
+
 * [Data structure and low-level tools](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject)
 
 * [Defining custom data and image processing steps](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/NodeData)
