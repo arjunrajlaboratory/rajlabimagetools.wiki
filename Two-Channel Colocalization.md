@@ -178,6 +178,7 @@ tools = improc2.launchImageObjectTools;
 xCenter = [];
 yCenter = [];
 zPlane = [];
+amps = [];
 arrayNum = [];
 objNum = [];
 cellIsGood = [];
@@ -189,6 +190,7 @@ while(tools.iterator.continueIteration)
     xCenter = [xCenter, [spotData.xCenter]];
     yCenter = [yCenter, [spotData.yCenter]];
     zPlane = [zPlane, [spotData.zPlane]];
+    amps = [amps, [spotData.amplitude]];
     nSpots = numel([spotData.xCenter]);
     
     arr = ones(1, nSpots) * tools.navigator.currentArrayNum;
@@ -203,8 +205,8 @@ while(tools.iterator.continueIteration)
 
 end
 
-posDat = table(xCenter', yCenter', zPlane', arrayNum', objNum', cellIsGood');
-posDat.Properties.VariableNames = {'xCenter','yCenter','zPlane','arrayNum','objNum','cellIsGood'};
+posDat = table(xCenter', yCenter', zPlane', amps', arrayNum', objNum', cellIsGood');
+posDat.Properties.VariableNames = {'xCenter','yCenter','zPlane','amplitude','arrayNum','objNum','cellIsGood'};
 
 fName = [channel, 'FittedSpotCoords.csv'];
 write(posDat, fName);
