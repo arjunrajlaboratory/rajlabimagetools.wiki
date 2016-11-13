@@ -165,7 +165,7 @@ TwoChannelInspector(objectHandle, colocNode)
 
 In case you want to use your own method for colocalizing spots, adapt the following code to extract spot coordinates for all Gaussian-fitted spots in the channels of interest.
 
-For each channel you run the following code, you will create a table in the working directory with spot coordinates, the amplitude/intensity of each spot, and the relevant cell's corresponding array number, object number, and "isGood" manual annotation from thresholdGUI.
+For each channel you run the following code, you will create a table in the working directory with spot coordinates, the amplitude/intensity of each spot, and the corresponding cell's array number, object number, and "isGood" manual annotation from thresholdGUI.
 
 ```
 %% extract spot coordinates from Gaussian-fitted data
