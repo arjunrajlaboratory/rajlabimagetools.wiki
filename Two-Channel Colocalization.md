@@ -160,3 +160,52 @@ TwoChannelInspector(objectHandle, colocNode)
 * Use the magnifying glass icons on the tool panel to zoom in and out
 * Circles are bold when a called spot is most in focus in the viewed plane, and they are regular, or slimmer, when the spot is called but out of focus by one plane up or down.
 * Circles are overlaid on the corresponding CHAN1 and CHAN2 channels when colocalized in the colocNode
+
+# Addendum: extracting Gaussian-fitted spot coordinates
+
+In case you want to use your own method for colocalizing spots, adapt the following code to extract spot coordinates for all Gaussian-fitted spots in the channels of interest.
+
+For each channel you run the following code, you will create a table in the working directory with spot coordinates, and the corresponding array number, object number, and "isGood" manual annotation from thresholdGUI.
+
+```
+%% extract spot coordinates from Gaussian-fitted data
+
+channel = 'alexa'; % change to the channel you want
+node = [channel, ':Fitted'];
+
+tools = improc2.launchImageObjectTools;
+
+xCenter = [];
+yCenter = [];
+zPlane = [];
+arrayNum = [];
+objNum = [];
+cellIsGood = [];
+
+while(tools.iterator.continueIteration)
+
+    spotData = getFittedSpots(tools.objectHandle.getData(node));
+    
+    xCenter = [xCenter, [spotData.xCenter]];
+    yCenter = [yCenter, [spotData.yCenter]];
+    zPlane = [zPlane, [spotData.zPlane]];
+    nSpots = numel([spotData.xCenter]);
+    
+    arr = ones(1, nSpots) * tools.navigator.currentArrayNum;
+    obj = ones(1, nSpots) * tools.navigator.currentObjNum;
+    isG = ones(1, nSpots) * tools.annotations.getValue('isGood');
+    
+    arrayNum = [arrayNum, arr];
+    objNum = [objNum, obj];
+    cellIsGood = [cellIsGood, isG];
+    
+    tools.iterator.goToNextObject
+
+end
+
+posDat = table(xCenter', yCenter', zPlane', arrayNum', objNum', cellIsGood');
+posDat.Properties.VariableNames = {'xCenter','yCenter','zPlane','arrayNum','objNum','cellIsGood'};
+
+fName = [channel, 'FittedSpotCoords.csv'];
+write(posDat, fName);
+```
