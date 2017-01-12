@@ -72,10 +72,14 @@ Congratulations! You are done. You can now extract the data any way you want and
 
 tools = improc2.launchImageObjectTools();
 
+cellCounts = [];
+
 tools.iterator.goToFirstObject
 
 cellID = 1;
+
 alexaAll1 = []; 
+
 cyAll1 = [];
 
 while(tools.iterator.continueIteration)
@@ -86,11 +90,14 @@ while(tools.iterator.continueIteration)
         alexa = struct2table(results.data.alexa);
 
         alexa.cellID = ones(height(alexa),1) * cellID;
+        alexa.arrayNum = ones(height(alexa),1) * tools.navigator.currentArrayNum;
+        alexa.objNum = ones(height(alexa),1) * tools.navigator.currentObjNum;
+        
+        cy = struct2table(results.data.tmr);
 
-        cy = struct2table(results.data.cy);
-
-        cy.cellID = ones(height(tmr),1) * cellID;
-
+        cy.cellID = ones(height(cy),1) * cellID;
+        cy.arrayNum = ones(height(cy),1) * tools.navigator.currentArrayNum;
+        cy.objNum = ones(height(cy),1) * tools.navigator.currentObjNum;
  
 
         if isempty(alexaAll1)
@@ -104,17 +111,20 @@ while(tools.iterator.continueIteration)
         end
 
 
-        if isempty(tmrAll1)
+        if isempty(cyAll1)
 
-        cyAll1 = tmr; 
+        cyAll1 = cy; 
 
         else
 
-        cyAll1 = vertcat(tmrAll1, tmr);
+        cyAll1 = vertcat(cyAll1, cy);
 
         end
 
+ 
+
         tools.iterator.goToNextObject;
+
         cellID = cellID + 1;
         
     else
