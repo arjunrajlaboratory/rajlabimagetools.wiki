@@ -43,7 +43,7 @@ Most of buttons are fairly intuitive. The intron/exon adjust boxes take number i
 ![Screen Shot 2015-06-22 at 9.18.20 AM.png](https://bitbucket.org/repo/gRe7Bo/images/2597489862-Screen%20Shot%202015-06-22%20at%209.18.20%20AM.png)
 
 ## Per Click Feedback ##
-Once the user clicks on a point on the image, three lines of text will appear in the command window of MATLAB:
+Once the user clicks on a point on the image, a few lines of text will appear in the command window of MATLAB:
 
 - “A total of _ spots added” #This line tells you how many spots have been identified as transcription sites and added by the user (every spot the user clicks on will be added to the node regardless of colocalization!). These spots’ data will be available for extraction later.
 
@@ -51,7 +51,7 @@ Once the user clicks on a point on the image, three lines of text will appear in
 
 - “This spot is/is not colocalized” #This line tells you whether the last spot you clicked on is colocalized or not.
 
-Every click will yield this feedback for the user.
+Every click will yield feedback for the user. Feedback might be different for different types of transcription sites and different buttons pressed.
 ## The Data ##
 
 To examine the data, first launch the image object tools by the command:
