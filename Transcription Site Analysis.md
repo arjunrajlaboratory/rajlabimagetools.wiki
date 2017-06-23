@@ -1,19 +1,36 @@
 # Transcription Site GUI #
 
-This GUI assists with analysis of transcription sites as a postprocessing tool. It requires that all data already be segmented, processed and thresholded as can done by following the [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample). The GUI allows the user to pass both intron and exon images or just the exon images.
+This GUI assists with analysis of transcription sites as a postprocessing tool. It requires that all data already be segmented, processed and thresholded as can done by following the [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample). The GUI allows the user to pass both intron and exon images or just the exon images. **EDIT:** The new version of the GUI also allows for intron OR exon transcription sites. This is for datasets comprised of a combination of intronexon, exononly AND/OR intrononly transcription sites. 
 
 ## Launch GUI ##
 
-The GUI is launched by the command:
+The normal GUI is launched by the command:
 
 ```
 #!Matlab
 
-improc2.txnSites2.launchGUI(exonChannelName, IntronChannelName, varargin)
+improc2.txnSites2.launchGUI(exonChannelName, IntronChannelName)
 ```
 
+The intronorexon GUI is launched by the command:
 
-Varargin maybe the directory of the objects to be examined, a handle to a collection of objects to be examined or left blank in which case the current directory is used. The variable exonChannelName should be a string with the conventional name for dye colors (‘alexa’, ‘tmr’, ‘cy’, ‘nir’, ‘gfp’). The same is true for intronChannelName, though you may also use the string ‘none’ to call the GUI if only exon images were taken.
+'''
+#!Matlab
+
+improc2.txnSites2.launchGUI(exonChannelName, intronChannelName, 'intronorexon', 'true')
+'''
+
+A 'dir' parameter followed by the path to the images and .mat files can be passed in order to run the GUI from any location
+
+'''
+#!Matlab
+
+improc2.txnSites2.launchGUI(exonChannelName, intronChannelName, 'dir', pathToImages)
+'''
+
+This field may be left blank in which case the current directory is used. 
+
+The variable exonChannelName should be a string with the conventional name for dye colors (‘alexa’, ‘tmr’, ‘cy’, ‘nir’, ‘gfp’). The same is true for intronChannelName, though you may also use the string ‘none’ to call the GUI if only exon images were taken.
 
 When called, it will begin fitting a Gaussian to each of the spot in the specified channel. The resulting data tree will appear something like this with fitted data nodes for the intron and exon channels specified
 
@@ -150,4 +167,4 @@ BigTable = table(ArrayNumbers’, objectNumbers’, GeneExonSpots’, GeneIntron
 
 ```
 
-***Note - the Gaussian fitter for improc2 uses the function im2double which scales the raw data as a fraction of the maximum possible value for uint16 inputs. The end result is that the intensity output is a scaled value and therefore to convert it back to an intensity value, you must multiply it by 2^16-1 
+***Note - the Gaussian fitter for improc2 uses the function im2double which scales the raw data as a fraction of the maximum possible value for uint16 inputs. The end result is that the intensity output is a scaled value and therefore to convert it back to an intensity value, you must multiply it by 2^16-1
