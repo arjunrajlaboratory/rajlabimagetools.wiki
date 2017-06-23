@@ -20,7 +20,7 @@ The intronorexon GUI is launched by the command:
 improc2.txnSites2.launchGUI(exonChannelName, intronChannelName, 'intronorexon', true)
 ```
 
-A 'dir' parameter followed by the path to the images and .mat files can be passed in order to run the GUI from any location
+A 'dir' parameter followed by the path to the images and .mat files can be passed in order to run the GUI from any directory.
 
 ```
 #!Matlab
