@@ -31,6 +31,8 @@ $ hg update
 
 * [SNP FISH](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/SNPFISH%20Colocalization%20User%20Guide)
 
+* [SNP FISH 3D spot viewer](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/SNPFISH%20Colocalization%20User%20Guide#markdown-header-visual-inspection-of-colocalized-snp-spots)
+
 * [Two color colocalization](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Two-Channel%20Colocalization)
 
 * [Two color colocalization 3D spot viewer](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Two-Channel%20Colocalization#markdown-header-visual-inspection-of-colocalized-spots)
