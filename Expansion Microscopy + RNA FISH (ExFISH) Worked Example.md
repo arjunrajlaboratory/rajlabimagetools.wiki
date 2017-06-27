@@ -64,7 +64,7 @@ From Matlab, run:
 ```
 #!matlab
 
->> improc2.processImageObjects();
+>> improc2.processImageObjects_expansion();
 ```
 The program will spew out a bunch of text onto your command window as it processes each region you segmented for each channel and stores the results to disk. View the updated data structure by running:
 ```
@@ -74,7 +74,7 @@ The program will spew out a bunch of text onto your command window as it process
 ```
 ![processedImObj.png](https://bitbucket.org/repo/gRe7Bo/images/2806681091-processedImObj.png)
 
-The black borders around the ":Spots" and "Proc" data nodes indicate that they are processed. The red borders around the ":threshQC" nodes implies that they need an update. These nodes contain data resulting from human inspection of thresholds, which is next.
+The black borders around the ":Spots_expansion" and "Proc" data nodes indicate that they are processed. The red borders around the ":threshQC" nodes implies that they need an update. These nodes contain data resulting from human inspection of thresholds, which is next.
 
 # Manual review and adjustment of detection thresholds
 
