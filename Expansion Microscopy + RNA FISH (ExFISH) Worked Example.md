@@ -1,4 +1,9 @@
-A worked example of typical use using only data that is bundled together with the software.
+# Introduction
+Almost all of this page is adapted from the normal RNA FISH [worked example,](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) but slightly adapted for processing data that comes from expanded RNA FISH, for which the resulting spots are often slightly dimmer and more spread out than for normal FISH. The workflow is almost exactly the same, but employs slightly different parameters for the filtering that occurs in the [automated image processing](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample#markdown-header-automated-image-processing) step. 
+
+You can download a sample data set to play with here: [ExFISH example data](https://bitbucket.org/arjunrajlaboratory/exFISH_workedexample/downloads)
+
+1) First, segment and threshold your images as usual. See [Worked Example.](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
 
 Contents:
 
