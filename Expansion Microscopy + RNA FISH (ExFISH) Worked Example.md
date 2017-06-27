@@ -3,25 +3,23 @@ Almost all of this page is adapted from the normal RNA FISH [worked example,](ht
 
 You can download a sample data set to play with here: [ExFISH example data](https://bitbucket.org/arjunrajlaboratory/exFISH_workedexample/downloads)
 
-1) First, segment and threshold your images as usual. See [Worked Example.](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
-
 Contents:
 
 [TOC]
 
 # Setup
 
-First make a directory to store the images and results of the analysis. Here we are making a directory in the user's home directory called rajlabExample:
+First make a directory to store the images and results of the analysis. Here we are making a directory in the user's home directory called ExFISHExample:
 ```
-$ mkdir ~/rajlabExample
+$ mkdir ~/ExFISHExample
 ```
-Copy the images included with the rajlabimagetools distribution into the directory. The precise location of those files will depend on where exactly you installed rajlabimagetools. If your installation ended up in ~/Documents/MATLAB/rajlabimagetools you would copy the images as follows:
+Copy the images included with the [ExFISH example data](https://bitbucket.org/arjunrajlaboratory/exFISH_workedexample/downloads) into the directory. The precise location of those files will depend on where exactly you downloaded the ExFISH example data. If the data ended up in ~/Documents/MATLAB/exFISH_workedexample you would copy the images as follows:
 ```
-$ cp  ~/Documents/MATLAB/rajlabimagetools/+improc2/+tests/+data/*.tiff   ~/rajlabExample/
+$ cp  ~/Documents/MATLAB/exFISH_workedexample/*.tiff   ~/ExFISHExample/
 ```
 You can verify that the copy worked:
 ```
-$ ls ~/rajlabExample/
+$ ls ~/ExFISHExample/
 alexa001.tiff cy001.tiff    dapi001.tiff  tmr001.tiff   trans001.tiff
 alexa002.tiff cy002.tiff    dapi002.tiff  tmr002.tiff   trans002.tiff
 ```
@@ -31,7 +29,7 @@ Now open Matlab and set your working directory to where we've just pasted all th
 ```
 #!matlab
 
->> cd ~/rajlabExample
+>> cd ~/ExFISHExample
 ```
 We're ready to get started.
 
