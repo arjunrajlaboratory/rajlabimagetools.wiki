@@ -74,7 +74,7 @@ The program will spew out a bunch of text onto your command window as it process
 ```
 ![processedImObj.png](https://bitbucket.org/repo/gRe7Bo/images/2806681091-processedImObj.png)
 
-The black borders around the ":Spots_expansion" and "Proc" data nodes indicate that they are processed. The red borders around the ":threshQC" nodes implies that they need an update. These nodes contain data resulting from human inspection of thresholds, which is next.
+The black borders around the ":Spots_Expansion" and "Proc" data nodes indicate that they are processed. The red borders around the ":threshQC" nodes implies that they need an update. These nodes contain data resulting from human inspection of thresholds, which is next.
 
 # Manual review and adjustment of detection thresholds
 
@@ -143,19 +143,5 @@ objArrayNum,objNum,isGood,cy.RNACounts,alexa.RNACounts,tmr.RNACounts
 2,1,true,68,174,119
 2,2,true,99,216,162
 ```
-
-# Visualizing the spot calls and locations in individual planes
-
-In order to visualize the spots you called on a plane by plane basis, you can use the spotInspector on a particular object and channel:
-
-```
-#!matlab
->> tools = improc2.launchImageObjectTools;
->> tools.navigator.tryToGoToArray(1);
->> tools.navigator.tryToGoToObj(1)
->> objectHandle = tools.objectHandle;
->> spotInspector(objectHandle,'alexa');
-```
-![spotInspector.png](https://bitbucket.org/repo/gRe7Bo/images/1650524954-spotInspector.png)
 
 This concludes this worked example.
