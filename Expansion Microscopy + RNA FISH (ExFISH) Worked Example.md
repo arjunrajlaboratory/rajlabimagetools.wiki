@@ -1,7 +1,8 @@
 # Introduction
 Almost all of this page is adapted from the normal RNA FISH [worked example,](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) but slightly adapted for processing data that comes from expanded RNA FISH, for which the resulting spots are often slightly dimmer and more spread out than for normal FISH. The workflow is almost exactly the same, but employs slightly different parameters for the filtering that occurs in the [automated image processing](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample#markdown-header-automated-image-processing) step. 
 
-You can download a sample data set to play with here: [ExFISH example data](https://bitbucket.org/arjunrajlaboratory/exFISH_workedexample/downloads)
+You can download a sample data set to play with here: [ExFISH example data](https://bitbucket.org/arjunrajlaboratory/exFISH_workedexample/downloads) 
+This processing will also work on the data that is included in the base [worked example,](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) so feel free to use that data as well. 
 
 Contents:
 
@@ -41,11 +42,11 @@ Launch the segmenter GUI:
 
 >> improc2.segmentGUI.SegmentGUI
 ```
-Click "Start Segment", draw a region that encompasses a cell, and repeat these two actions until you've segmented as many cells as you want in this field. Then click "Save & Next" to go to the next field. Make sure to hit "Save & Quit" once you are done with the last field.
+Click "Start Segment", draw a region that encompasses a cell, and repeat these two actions until you've segmented as many cells as you want in this field. For ExFISH it might be difficult to tell where the boundaries of a cell are, in which case you can segment only the region of interest (e.g. a transcription site), or often the whole image (if your cell takes up the whole field of view). Then click "Save & Next" to go to the next field. Make sure to hit "Save & Quit" once you are done with the last field. 
 
 Segmenting creates and stores on disk the data structures that will store results of downstream data analysis. Switching over to a terminal window or file navigator you will see that a few new files have been created:
 ```
-$ ls ~/rajlabExample/
+$ ls ~/ExFISHExample/
 alexa001.tiff cy001.tiff    dapi001.tiff  data001.mat   tmr001.tiff   trans001.tiff
 alexa002.tiff cy002.tiff    dapi002.tiff  data002.mat   tmr002.tiff   trans002.tiff
 ```
@@ -55,8 +56,7 @@ In this case the new files are data001.mat and data002.mat. Going back to Matlab
 
 >> improc2.viewImageObjectDataGraph();
 ```
-
-![baseImObj.png](https://bitbucket.org/repo/gRe7Bo/images/3398854253-baseImObj.png)
+![exp_baseImgObj.png](https://bitbucket.org/repo/gRe7Bo/images/1943210223-exp_baseImgObj.png)
 
 # Automated image processing
 
@@ -72,7 +72,8 @@ The program will spew out a bunch of text onto your command window as it process
 
 >> improc2.viewImageObjectDataGraph();
 ```
-![processedImObj.png](https://bitbucket.org/repo/gRe7Bo/images/2806681091-processedImObj.png)
+![exp_ObjProc.png](https://bitbucket.org/repo/gRe7Bo/images/2084116413-exp_ObjProc.png)
+
 
 The black borders around the ":Spots_Expansion" and "Proc" data nodes indicate that they are processed. The red borders around the ":threshQC" nodes implies that they need an update. These nodes contain data resulting from human inspection of thresholds, which is next.
 
@@ -92,10 +93,10 @@ Every time you try to switch between fields (Files), the reviewed thresholds are
 #!matlab
 
 >> improc2.launchThresholdGUI;
-	Reading data file: /Users/gauthamnair/rajlabExample/data001.mat
-	Saving data file: /Users/gauthamnair/rajlabExample/data001.mat
-	Reading data file: /Users/gauthamnair/rajlabExample/data002.mat
-	Saving data file: /Users/gauthamnair/rajlabExample/data002.mat
+	Reading data file: /Users/allisoncote/ExFISHExample/data001.mat
+	Saving data file: /Users/allisoncote/ExFISHExample/data001.mat
+	Reading data file: /Users/allisoncote/ExFISHExample/data002.mat
+	Saving data file: /Users/allisoncote/ExFISHExample/data002.mat
 ```
 
 Quit the threshold review GUI by closing all its open windows.
@@ -105,7 +106,7 @@ If you view the data graph now, you should see that the threshQC nodes are black
 
 >> improc2.viewImageObjectDataGraph();
 ```
-![reviewedImObj.png](https://bitbucket.org/repo/gRe7Bo/images/4211055843-reviewedImObj.png)
+![exp_Thresh.png](https://bitbucket.org/repo/gRe7Bo/images/891374292-exp_Thresh.png)
 
 
 # Extracting summarized data to a text file
@@ -127,7 +128,7 @@ named cy.RNACounts, alexa.RNACounts, tmr.RNACounts respectively:
 >> dataExtractor.extractFromProcessorData('tmr.RNACounts', @getNumSpots, 'tmr')
 ```
 
-Extract the data to a comma separted file "example.csv" in your working directory:
+Extract the data to a comma separated file "example.csv" in your working directory:
 ```
 #!matlab
 >> dataExtractor.extractAllToCSVFile('example.csv')
@@ -135,7 +136,7 @@ Extract the data to a comma separted file "example.csv" in your working director
 
 You can then examine the file you just created. Here we're examining it in a terminal window:
 ```
-$ cat ~/rajlabExample/example.csv
+$ cat ~/ExFISHExample/example.csv
 objArrayNum,objNum,isGood,cy.RNACounts,alexa.RNACounts,tmr.RNACounts
 1,1,true,132,274,254
 1,2,true,170,123,227
