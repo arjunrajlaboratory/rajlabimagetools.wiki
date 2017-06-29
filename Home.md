@@ -39,6 +39,8 @@ $ hg update
 
 * [Transcription Sites Analysis](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Transcription%20Site%20Analysis)
 
+* [Expansion Microscopy + RNA FISH (ExFISH) Worked Example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Expansion%20Microscopy%20+%20RNA%20FISH%20(ExFISH)%20Worked%20Example)
+
 # Compatibility
 
 If you created image objects with the version of rajlabimagetools existing prior to May 15th, 2014, they used a different underlying data structure. Go to the [compatibility repository](https://bitbucket.org/arjunrajlaboratory/imagetoolscompatibility/wiki/Home) and follow the instructions to convert any saved data that uses the older image object.
