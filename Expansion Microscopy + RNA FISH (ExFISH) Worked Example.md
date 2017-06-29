@@ -3,7 +3,7 @@ Almost all of this page is adapted from the normal RNA FISH [worked example,](ht
 
 You can download a sample data set to play with here: [ExFISH example data](https://bitbucket.org/arjunrajlaboratory/exFISH_workedexample/downloads) 
 
-This processing will also work on the data that is included in the base [worked example,](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) so feel free to use that data as well. 
+This processing will also work on the data that is included in the base [worked example,](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) so feel free to use that data instead. 
 
 Contents:
 
