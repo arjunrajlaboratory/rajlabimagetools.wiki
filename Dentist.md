@@ -8,6 +8,20 @@ Dentist analyzes the stitched-together image to find cells using a nuclear stain
 
 You must have installed rajlabimagetools. Dentist is a part of rajlabimagetools. 
 
+Dentist needs files named according to our normal position file prefixes per channel, rather than the Scan Slide wave and file numbers. Before using dentist, call:
+
+```
+>> RenameFiles
+% assign the corresponding names to each wavelength from the following options:
+% trans
+% dapi
+% alexa
+% tmr
+% cy
+% gfp
+% nir
+```
+
 Navigate in matlab to the directory with image data. Initialize the configuration file:
 
 ```
@@ -56,5 +70,3 @@ To access the spots and centroids for other uses in Matlab, such as exporting to
 ```
 
 which creates an object in your workspace that you can query for the list and locations of centroids, as well as how many RNA spots in each color are assigned to them.
-
-
