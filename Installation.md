@@ -1,10 +1,10 @@
 ## Software Requirements
 
-This software runs in Matlab. It is known to work in R2013a and later, and on both Windows and Macs. To install the repository you must also have a working installation of [Mercurial](http://mercurial.selenic.com).
+This software runs in Matlab. It is known to work in R2013a and later, and on both Windows and Macs. To install the repository you must also have a working installation of [Git](https://git-scm.com/).
 
 ## Step by step install
 
-Make sure you have working installations of Matlab and the version control program [Mercurial](http://mercurial.selenic.com).
+Make sure you have working installations of Matlab and the version control program [Git](https://git-scm.com/).
 
 Choose a directory where you would like the software to live. On a Mac, this will often be:
 ```
@@ -18,7 +18,7 @@ $ cd ~/Documents/MATLAB/
 
 And run the following to install
 ```
-$ hg clone https://bitbucket.org/arjunrajlaboratory/rajlabimagetools
+$ git clone https://github.com/arjunrajlaboratory/rajlabimagetools
 ```
 Don't worry if this takes some time. It will complete in about a minute or so. The software installs itself as a subdirectory.
 ```
