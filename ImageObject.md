@@ -16,7 +16,7 @@ The most important part of Image Object is a [directed acyclic graph](http://en.
 
 ![untitled.png](https://bitbucket.org/repo/gRe7Bo/images/3449611553-untitled.png)
 
-If you followed the [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample), you saw how to produce this kind of graph, but for a simpler example.
+If you followed the [worked example](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample), you saw how to produce this kind of graph, but for a simpler example.
 
 The graph represents the following story:
 
@@ -52,7 +52,7 @@ There are three types of data that can be contained in a node:
 
 `improc2.interfaces.ProcessedData` is a *subtype* of NodeData for data that represents and stores the results of computer image processing. In addition to defining all what a NodeData must define, ProcessedData must also define what it means to "run" that particular image processing step. In our example, the data in the nodes: "cy:Spots", "tmr:Spots", "nuclearMask", and "colocalization" are all ProcessedData, but "cy:threshQC" and "tmr:threshQC" are simply NodeData since they store the results of manual human inspection.
 
-A description of how to define your own data and custom image processing steps is found in a [separate page](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/NodeData).
+A description of how to define your own data and custom image processing steps is found in a [separate page](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/NodeData).
 
 In the current implementation of rajlabimagetools, these data structures are saved to disk as Matlab objects and are as such directly accessible to any user. However, we would strongly discourage direct manipulation of the graph. Instead, restrict yourself to using the tools we provide, described below.
 
