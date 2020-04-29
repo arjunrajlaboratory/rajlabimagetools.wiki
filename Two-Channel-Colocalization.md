@@ -3,13 +3,13 @@
 # Introduction
 Much of this page is adapted from the SNPFISH Colocalization Guide.
 
-This guide will quickly detail the steps needed to perform two-channel colocalization, e.g., for odds-evens experiments or for colocalization of a single channel with spot-like autofluorescence. You can download a sample data set to play with here: [Two-Channel Example Data](https://bitbucket.org/arjunrajlaboratory/twochannelcoloc_workedexample/downloads)
+This guide will quickly detail the steps needed to perform two-channel colocalization, e.g., for odds-evens experiments or for colocalization of a single channel with spot-like autofluorescence. You can download a sample data set to play with here: [Two-Channel Example Data](https://github.com/arjunrajlaboratory/twochannelcoloc_workedexample/downloads)
 
-1) First, segment and threshold your images as usual. See [Worked Example.](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
+1) First, segment and threshold your images as usual. See [Worked Example.](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
 
 # YAML Files
 
-You will need to make a YAML file with your experimental details and have this in your data directory. See the [YAML Guide](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Raj%20Lab%20YAML%20File) for more information. 
+You will need to make a YAML file with your experimental details and have this in your data directory. See the [YAML Guide](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/Raj%20Lab%20YAML%20File) for more information. 
 
 # Gaussian Fitting
 
