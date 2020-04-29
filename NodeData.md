@@ -1,7 +1,7 @@
 
 # Node Data
 
-As defined in the [introduction to the Image Object](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject), all data added to the graph must be of type `NodeData`. 
+As defined in the [introduction to the Image Object](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject), all data added to the graph must be of type `NodeData`. 
 
 ## Example: A minimal node data.
 
@@ -147,14 +147,8 @@ As the example above suggests, the usual workflow for carrying out an image proc
 
 1. Instantiate an object corresponding to the processing step to carry out. In the above example, you do this by `data = ExampleProcessedData()`. At this time the user can specify any relevant processing parameters. For example, automatic spot finding may require a parameter determining the expected spatial size of a spot. You can think of the `data` at this point as an empty container for the results of a particular image processing step.
 
-2. Add the data object to the Image Object graph using the `dataRegistrar` [Image Object tool](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject). At this point the image processing step still has not been carried out. 
+2. Add the data object to the Image Object graph using the `dataRegistrar` [Image Object tool](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject). At this point the image processing step still has not been carried out. 
 
 3. Run the processor using either the `runProcessor` or, more commonly, the "update all" functionality available in the Image Object tools. Then the data in the node you created in step 2 will be replaced with its fully-processed version. 
 
 For many processing steps, that is it. On the other hand, some processor data can be tweaked after processing. For example, it is possible to change the detection threshold for RNA spot finding after running the processor. To do this, get the data, adjust the threshold, and set it back into its node using the `getData` and `setData` Image Object tool methods.
-
-
-
-
-
-
