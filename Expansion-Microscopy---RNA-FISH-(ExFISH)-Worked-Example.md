@@ -1,5 +1,5 @@
 # Introduction
-Almost all of this page is adapted from the normal RNA FISH [worked example,](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) but slightly adapted for processing data that comes from expanded RNA FISH, for which the resulting spots are often slightly dimmer and more spread out than for normal FISH. The workflow is almost exactly the same, but employs slightly different parameters for the filtering that occurs in the [automated image processing](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample#markdown-header-automated-image-processing) step. 
+Almost all of this page is adapted from the normal RNA FISH [worked example,](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) but slightly adapted for processing data that comes from expanded RNA FISH, for which the resulting spots are often slightly dimmer and more spread out than for normal FISH. The workflow is almost exactly the same, but employs slightly different parameters for the filtering that occurs in the [automated image processing](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample#markdown-header-automated-image-processing) step. 
 
 You can download a sample data set to play with here: [ExFISH example data](https://github.com/arjunrajlaboratory/exfish_workedexample/downloads/) 
 
