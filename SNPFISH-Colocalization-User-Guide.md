@@ -1,13 +1,13 @@
 [TOC]
 
 # Introduction
-This guide will quickly detail the steps needed to perform SNP-FISH colocalization. You can download a sample data set to play with here: [SNP FISH Example Data](https://bitbucket.org/arjunrajlaboratory/snpfish_worked_example/downloads)
+This guide will quickly detail the steps needed to perform SNP-FISH colocalization. You can download a sample data set to play with here: [SNP FISH Example Data](https://github.com/arjunrajlaboratory/snpfish_worked_example/downloads)
 
-1) First, segment and threshold your images as typical. See [Worked Example.](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
+1) First, segment and threshold your images as typical. See [Worked Example.](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
 
 # YAML Files
 
-You will need to make a YAML file with your experimental details and have this in your data directory. See the [YAML Guide](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Raj%20Lab%20YAML%20File) for more information. 
+You will need to make a YAML file with your experimental details and have this in your data directory. See the [YAML Guide](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/Raj%20Lab%20YAML%20File) for more information. 
 
 # Gaussian Fitting
 
