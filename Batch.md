@@ -16,7 +16,7 @@ To add a piece of data, run:
 >> dataAdder.addDataToObject(data, parentNodeLabels, newNodeLabel)
 ```
 
-which requires the same arguments as the `registerNewData` method of `tools.dataRegistrar` (see [documentation](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject)). 
+which requires the same arguments as the `registerNewData` method of `tools.dataRegistrar` (see [documentation](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject)). 
 
 To view how all the existing and newly-added data fit together, run:
 ```
@@ -85,7 +85,7 @@ Specify each item you wish to extract using a call to the extractor's `extractFr
 
 We'll go through input arguments from last to first:
 
-`nodeLabel` and the optional class name argument are used in exactly the same way as the arguments to `tools.objectHandle.getData` (documented [elsewhere](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject)) to locate a particular node in the Image Object graph.
+`nodeLabel` and the optional class name argument are used in exactly the same way as the arguments to `tools.objectHandle.getData` (documented [elsewhere](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/ImageObject)) to locate a particular node in the Image Object graph.
 
 `whatToExtract` can be either a string or a function handle. If it is a string, the extractor will interpret that the data in the node has a field with that name, and will extract its value. If it is a function handle, the extractor will apply that function to the data in the node and save the result. Most often the function of interest is a method of the class that the data is an instance of. Whether you supply a string or a function, the return value must be a scalar number, a scalar boolean or a single string. The extractor cannot extract arrays.
 
