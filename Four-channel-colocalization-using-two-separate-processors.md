@@ -6,14 +6,14 @@ In some cell types and culture conditions, while doing SNP FISH, we may run into
 
 # Prior processing
 
-Perform [SNP FISH processing](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/SNPFISH%20Colocalization%20User%20Guide) as previously described. Then, perform [Two-channel colocalization](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/Two-Channel%20Colocalization) between the guide channel and gfp (or your other fourth channel of choice). Keep track of the node names that you use.
+Perform [SNP FISH processing](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/SNPFISH%20Colocalization%20User%20Guide) as previously described. Then, perform [Two-channel colocalization](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/Two-Channel%20Colocalization) between the guide channel and gfp (or your other fourth channel of choice). Keep track of the node names that you use.
 
 
 # Visual inspection of SNP-colocalized spots with a fourth channel
 
 Using FourColorSpotInspector:
 
-See some example data [here](https://bitbucket.org/arjunrajlaboratory/fourchannelcoloc_example/downloads). It has been fully processed as per the SNP FISH and Two-channel colocalization pipelines above.
+See some example data [here](https://github.com/arjunrajlaboratory/fourchannelcoloc_example/downloads). It has been fully processed as per the SNP FISH and Two-channel colocalization pipelines above.
 
 After you've completed spot colocalization, now it's time to convince yourself that the colocalizations you're detecting are real! Pick a few random cells from your dataset and note their array and object numbers. For example, in this example dataset, we're considering array 7, object 3. Navigate to your data folder and proceed:
 
