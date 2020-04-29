@@ -1,9 +1,9 @@
 # Introduction
-Almost all of this page is adapted from the normal RNA FISH [worked example,](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) but slightly adapted for processing data that comes from expanded RNA FISH, for which the resulting spots are often slightly dimmer and more spread out than for normal FISH. The workflow is almost exactly the same, but employs slightly different parameters for the filtering that occurs in the [automated image processing](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample#markdown-header-automated-image-processing) step. 
+Almost all of this page is adapted from the normal RNA FISH [worked example,](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) but slightly adapted for processing data that comes from expanded RNA FISH, for which the resulting spots are often slightly dimmer and more spread out than for normal FISH. The workflow is almost exactly the same, but employs slightly different parameters for the filtering that occurs in the [automated image processing](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample#markdown-header-automated-image-processing) step. 
 
-You can download a sample data set to play with here: [ExFISH example data](https://bitbucket.org/arjunrajlaboratory/exfish_workedexample/downloads/) 
+You can download a sample data set to play with here: [ExFISH example data](https://github.com/arjunrajlaboratory/exfish_workedexample/downloads/) 
 
-This processing will also work on the data that is included in the base [worked example,](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) so feel free to use that data instead. 
+This processing will also work on the data that is included in the base [worked example,](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) so feel free to use that data instead. 
 
 Contents:
 
@@ -15,7 +15,7 @@ First make a directory to store the images and results of the analysis. Here we 
 ```
 $ mkdir ~/ExFISHExample
 ```
-Copy the images included with the [ExFISH example data](https://bitbucket.org/arjunrajlaboratory/exFISH_workedexample/downloads) into the directory. The precise location of those files will depend on where exactly you downloaded the ExFISH example data. If the data ended up in ~/Documents/MATLAB/exFISH_workedexample you would copy the images as follows:
+Copy the images included with the [ExFISH example data](https://github.com/arjunrajlaboratory/exFISH_workedexample/downloads) into the directory. The precise location of those files will depend on where exactly you downloaded the ExFISH example data. If the data ended up in ~/Documents/MATLAB/exFISH_workedexample you would copy the images as follows:
 ```
 $ cp  ~/Documents/MATLAB/exFISH_workedexample/*.tiff   ~/ExFISHExample/
 ```
