@@ -1,6 +1,6 @@
 # Transcription Site GUI #
 
-This GUI assists with analysis of transcription sites as a postprocessing tool. It requires that all data already be segmented, processed and thresholded as can done by following the [worked example](https://bitbucket.org/arjunrajlaboratory/rajlabimagetools/wiki/workedExample). The GUI allows the user to pass both intron and exon images or just the exon images. **EDIT:** The new version of the GUI also allows for intron OR exon transcription sites. This is for datasets comprised of a combination of intronexon, exononly AND/OR intrononly transcription sites. 
+This GUI assists with analysis of transcription sites as a postprocessing tool. It requires that all data already be segmented, processed and thresholded as can done by following the [worked example](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample). The GUI allows the user to pass both intron and exon images or just the exon images. **EDIT:** The new version of the GUI also allows for intron OR exon transcription sites. This is for datasets comprised of a combination of intronexon, exononly AND/OR intrononly transcription sites. 
 
 ## Launch GUI ##
 
