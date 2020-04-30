@@ -9,7 +9,7 @@ We have written out step by step [installation instructions](https://github.com/
 Once you've installed rajlabimagetools, to get the latest version, navigate to your installation directory in the terminal and run:
 
 ```
-$ git pull https://github.com/arjunrajlaboratory/rajlabimagetools
+$ git pull https://github.com/arjunrajlaboratory/rajlabimagetools.git
 ```
 
 # Documentation
