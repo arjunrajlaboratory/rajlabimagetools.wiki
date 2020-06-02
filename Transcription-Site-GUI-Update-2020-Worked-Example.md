@@ -65,3 +65,30 @@ it should look like this:
 
 [[images/txnSites3_worked_example/afteradding.png]]
 
+Then you have successfully added the "ManuallyClickedSpots" node, and you are ready for the next step:
+
+### Launching the Manually Clicked Spots GUI
+
+To launch the GUI, you use a version of the following command:
+
+```
+improc2.txnSites3.launchGUI('channels', {'cy','alexa','tmr'}, 'nodeName', 'ManuallyClickedSpots')
+```
+
+where you can replace {'cy', 'alexa', 'tmr'} with whatever channels you want the GUI to have available to display, and you replace 'ManuallyClickedSpots' with whatever the node name was that you chose in the previous step, "Adding the "ManuallyClickedSpots" Node".
+
+Then, something like this should appear:
+
+[[images/txnSites3_worked_example/basicGUI.png]]
+
+And that is your new transcription site GUI! The first thing you can try is messing around with the display. The "Display:" pushbuttons will toggle the various channels on and off. The three number series to the right of the "Display:" column is the color that each channel will be displayed in. You can replace those three number with any combination of 3 numbers between 0 and 1, which can make most colors you can think of. See here for three number codes for a variety of colors. Then you can decide how many of the brightest spots in each channel you want to highlight by placing the number of spots you want highlighted under the "Circle top:" column next to the channel of interest. In the picture above, the brightest two spots in the 'cy' channel are highlighted by white circles. You can also change the intensity display scale by putting any number in the "Manual Scale:" column on a per channel basis.
+
+When you are ready to add points, you can do so either by clicking the "add point" button on the GUI OR pressing the alt/option key (NOTE: you have to press this key every time you want to add a point). Once you add a point, it will look something like this:
+
+[[images/txnSites3_worked_example/GUIwithspot.png]]
+
+where the spot you clicked is highlighted in blue, and the nearest thresholded spots are highlighted in the color assigned to them on the display control side of the GUI.
+
+NOTE: Like threshold GUI, your data only saves every time you switch to a new file, so be careful not to exit before you've saved!
+
+### Accessing the Data
