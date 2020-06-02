@@ -1,1 +1,0 @@
-Here are some sample cookbook recipes for working with the different image objects. 
