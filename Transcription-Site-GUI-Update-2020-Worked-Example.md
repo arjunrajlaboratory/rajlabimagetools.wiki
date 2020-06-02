@@ -92,3 +92,17 @@ where the spot you clicked is highlighted in blue, and the nearest thresholded s
 NOTE: Like threshold GUI, your data only saves every time you switch to a new file, so be careful not to exit before you've saved!
 
 ### Accessing the Data
+
+When you're done picking transcription sites, when you run:
+```
+improc2.viewImageObjectDataGraph
+```
+
+it should look like this:
+
+[[images/txnSites3_worked_example/postGUI.png]]
+
+To access the data, you can use syntax similar to how you might access any other type of data in the rajlabimagetools format. Here's an example set of code to get you going which, when run in the folder with your data***.mat files, should extract the location of your manually clicked spots, the locations of each closest called spot for that manual spot, and the gaussian-fitted background-corrected intensities of each of the called spots that is near a clicked spots.
+```
+
+```
