@@ -103,6 +103,49 @@ it should look like this:
 [[images/txnSites3_worked_example/postGUI.png]]
 
 To access the data, you can use syntax similar to how you might access any other type of data in the rajlabimagetools format. Here's an example set of code to get you going which, when run in the folder with your data***.mat files, should extract the location of your manually clicked spots, the locations of each closest called spot for that manual spot, and the gaussian-fitted background-corrected intensities of each of the called spots that is near a clicked spots.
-```
 
 ```
+tools = improc2.launchImageObjectTools;
+
+X = [];
+Y = [];
+Z = [];
+channel = [];
+pointID = [];
+ints = [];
+clickedX = [];
+clickedY = [];
+clickedPointID = [];
+x = [];
+
+while tools.iterator.continueIteration
+        if (~tools.annotations.getValue('isGood'))
+            tools.iterator.goToNextObject;
+            continue;
+        end
+    X = tools.objectHandle.getData('ManuallyClickedSpots').X;
+    Y = tools.objectHandle.getData('ManuallyClickedSpots').Y;
+    Z = tools.objectHandle.getData('ManuallyClickedSpots').Z;
+    ints = tools.objectHandle.getData('ManuallyClickedSpots').Intensity;
+    channel = tools.objectHandle.getData('ManuallyClickedSpots').parentNodeName;
+    pointID = tools.objectHandle.getData('ManuallyClickedSpots').pointID;
+    clickedX = tools.objectHandle.getData('ManuallyClickedSpots').ClickedXs;
+    clickedY = tools.objectHandle.getData('ManuallyClickedSpots').ClickedYs;
+    clickedPointID = tools.objectHandle.getData('ManuallyClickedSpots').clickedPointID;
+    
+    Xs = [X; clickedX];
+    Ys = [Y; clickedY];
+    Zs = [Z; repmat("NA", length(clickedX), 1)];
+    channels = [channel; repmat("manual", length(clickedX), 1)];
+    intss = [ints'; repmat("NA", length(clickedX), 1)];
+    pointIDs = [pointID; clickedPointID];
+    objectNumber = repmat(tools.navigator.currentObjNum(), [length(Xs) 1]);
+    arrayNumber = repmat(tools.navigator.currentArrayNum(), [length(Xs) 1]);
+    x = [x; table(objectNumber, arrayNumber, ...
+        Xs, Ys, Zs, channels, intss, pointIDs)];
+        
+    tools.iterator.goToNextObject()
+end
+```
+
+This will create a table "x" that you can write to a csv to get all of your extracted data out of MATLAB.
