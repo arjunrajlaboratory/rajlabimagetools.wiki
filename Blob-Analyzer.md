@@ -120,27 +120,28 @@ improc2.blobAnalyzer.addBlobConnectionNode('tmralexa:TxnSites', 'gfp:Blob', 'nod
 # Data Extraction
 
 Now that you’re done, it’s time to extract all of your data. There are three levels of data extraction for blobs. 
-1. Cell data
-2. Blob data
-3. Transcription site data
+Cell data
+Blob data
+Transcription site data
 
 ## Cell Data Extraction
 Extracts data for each cell. 
 #### Get data for just one blob channel (simplest)
-You will need to edit the first few lines to reflect the directory path that contains your data ("extractionDir"), what you would like your file to be called ("eid"), a unique identifier for your experiment ("identifier"), and your node names ("blobNode1" and "intensity1fromBlob1"). In all of these cases, you should edit the text within the ''.
+You will need to edit the first few lines to reflect the directory path that contains your data ("extractionDir"), what you would like your file to be called ("eid"), a unique identifier for your experiment ("identifier"), and your node names ("blobNode1" and "intensity1fromBlob1"). In all of these cases, you should edit the text within the ' '.
 ```
 %% extract data to
 %% edit below to the directory that your data is in
 extractionDir = '/Users/kaalexa/Desktop/p21cy5_HMGA1tmr/dmso';
  
 % This is what the file will be called
-eid = 'cellSpeckleData_dmso';
+eid = '/cellSpeckleData_dmso';
 identifier = 'dmso';
     
 %blob node names, edit accordingly
 blobNode1 = {'gfp:Blob'};
 intensity1fromBlob1 = {'gfp:IntensitiesFromGfpBlob'};
-
+ 
+ 
 %pixel size
 pixel = 0.13;
  
@@ -190,7 +191,7 @@ while tools.iterator.continueIteration
     medianEccentricities1 = median(eccentricities1);
     nucleusArea = tools.objectHandle.getData(blobNode1).nucleusArea.*pixel;
     
-    % printing the data
+    % printing the data to the file
     fprintf(fileID, '%d\t', arrayNumber); 
     fprintf(fileID, '%d\t', objectNumber); 
     fprintf(fileID, '%d\t', numBlobs1); 
@@ -200,13 +201,27 @@ while tools.iterator.continueIteration
     fprintf(fileID, '%f\t', normIntensity1fromBlob1); 
     fprintf(fileID, '%f\t', medianExtents1); 
     fprintf(fileID, '%f\t', medianEccentricities1); 
-    fprintf(fileID, '%d\t', nucleusArea); 
+    fprintf(fileID, '%f\t', nucleusArea); 
     fprintf(fileID, '%s\t', identifier);
     fprintf(fileID, '\n');
     tools.iterator.goToNextObject()
 end
 fclose(fileID);
+
 ```
+After making edits, copy paste the script into MATLAB and hit enter. The resulting tab-delimited text file will look like this, with a header row followed by data for one cell per line:
+```
+arrayNumber	objectNumber	numBlobs1	areaBlob1	perimeterBlob1	medianIntensity1From1	normIntensity1From1	medianExtent1	medianEccentricity1	nuclearArea	identifier	
+1	1	19	55.120000	41.511711	1670.500000	1.347177	0.666667	0.814690	808.210000	dmso	
+1	2	17	58.110000	38.664776	1544.500000	1.293551	0.716667	0.786866	1206.530000	dmso	
+1	3	36	60.320000	45.855558	1658.750000	1.321713	0.822917	0.745356	1456.390000	dmso	
+1	4	27	69.160000	49.120209	1759.000000	1.356207	0.666667	0.773769	1366.040000	dmso	
+1	5	38	92.950000	66.734881	1816.500000	1.355597	0.690689	0.733703	1760.590000	dmso	
+1	6	32	51.090000	40.610949	1704.500000	1.323370	0.711111	0.662444	1172.210000	dmso	
+1	7	32	56.550000	46.698645	1613.250000	1.338797	0.700000	0.711126	1126.320000	dmso	
+1	8	35	79.560000	59.360251	1679.500000	1.317255	0.750000	0.737802	1503.710000	dmso
+```
+Using the arrayNumber and objectNumber, you can go back to the blobReviewGUI, and check if the numbers seem reasonable. This can be especially useful if you detect outlier cells.
 
 
 ## Blob Data Extraction
