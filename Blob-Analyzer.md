@@ -117,7 +117,7 @@ improc2.blobAnalyzer.addBlobConnectionNode('tmralexa:TxnSites', 'gfp:Blob', 'nod
 ```
 
 
-# Data Extraction (Include table/header of the types of data that can be collected)
+# Data Extraction
 
 There are two parts
 to this: one is for data about the cells themselves and the other is about each blob in the cell. For cell data, each line of the output will be a single cell. For blob data, each line of the output will be an individual blob. 
