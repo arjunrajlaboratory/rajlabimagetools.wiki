@@ -9,7 +9,7 @@ Software Requirements:
 * Requires two MATLAB addons: Computer vision and image processing toolbox 
 * Requires the most recent installation of [rajlabimage tools](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/Installation). 
 
-### Setting Up Your Image Data
+# Setting Up Your Image Data
 The initial data setup for blobAnalyzer is the same as for RNA-FISH and DNA-FISH: the images must be segmented, processed, and thresholded. The blob channel(s) must also be fitted before any data about the blobs/speckles can be extracted. If you have RNA-FISH or DNA-FISH data for your experiment, you should first run through the [worked example](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) for spot calling and [transcription site GUI](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/Transcription-Site-Analysis) for transcription site analysis. When going through the worked example, you should also threshold the blob channel (see below for how the Thresholding step affects blob calling). After analyzing RNA- or DNA-FISH, you can pick back up here with blobAnalyzer at the “fitting” step. If you just have blob data, full steam ahead! 
 
 To begin, navigate to folder where the image files are stored in MATLAB (the .tif files)
@@ -47,7 +47,7 @@ It’ll launch the threshold GUI in which you’ll check and adjust the threshol
 
 [[images/blobAnalyzer_worked_example/Threshold0.png]]
 
-The thresholding step will influence the number of blobs detected, but it is not proportional to the number of circles you see in the Thresholding GUI. Below is a comparison of a thresholded cell that has low, medium, and high thresholding. It shows the thresholding on the left and the blob analyzer GUI (which we’ll get to later) on the right. You can see that the majority of blobs are detected regardless of where you threshold, but there are a few blobs that are lost when the Thresholding is set too low.
+The thresholding step will influence the number of blobs detected, but it is not proportional to the number of circles you see in the Thresholding GUI. Below is a comparison of a thresholded cell that has low, medium, and high thresholding. It shows the thresholding on the left and the blob analyzer GUI (which we’ll get to later) on the right. You can see that the majority of blobs are detected regardless of where you threshold, but there are a few blobs that are lost when the Thresholding is set too low (we circled them in blue below).
 
 [[images/blobAnalyzer_worked_example/InkedAllInOneRefined_LI.jpg]]
 
@@ -65,7 +65,7 @@ dataAdder.repeatForAllObjectsAndQuit();
 improc2.processing.updateAll
 ```
 
-
+# Blob Analyzer
 ### Identifying Blobs 
 
 Now that your data has been thresholded and fitted, you need to run the following commands in order to gather and extract data from each speckle. To detect the speckles, copy the following into the MATLAB command window (use the one(s) that has your blob channel name(s)). 
@@ -107,6 +107,14 @@ This is what a good blob annotation looks like:
 This is what a bad blob annotation looks like:
 
 [[images/blobAnalyzer_worked_example/BadBlob.png]]
+
+# Linking blob data with transcription site data
+If you have DNA-FISH or RNA-FISH data accompanying your blob data, you can calculate the distance from each transcription site to the nearest blob. Before you do this, be sure to run through the  [transcription site GUI](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/Transcription-Site-Analysis), which will define the locations of your transcription sites. 
+  
+Double check what the node labels are called for your transcription sites and blobs. The below example will calculate the distances to the blob for the transcription site node called “tmralexa:TxnSites” and blob node called “gfp:Blob”:
+```
+improc2.blobAnalyzer.addBlobConnectionNode('tmralexa:TxnSites', 'gfp:Blob', 'nodeLabel', 'gfp:blobConnections')
+```
 
 
 # Data Extraction (Include table/header of the types of data that can be collected)
