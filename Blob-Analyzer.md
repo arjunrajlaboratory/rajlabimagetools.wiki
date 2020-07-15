@@ -119,13 +119,98 @@ improc2.blobAnalyzer.addBlobConnectionNode('tmralexa:TxnSites', 'gfp:Blob', 'nod
 
 # Data Extraction
 
-There are two parts
-to this: one is for data about the cells themselves and the other is about each blob in the cell. For cell data, each line of the output will be a single cell. For blob data, each line of the output will be an individual blob. 
+Now that you’re done, it’s time to extract all of your data. There are three levels of data extraction for blobs. 
+1. Cell data
+2. Blob data
+3. Transcription site data
 
-### Cell Data Extraction
+## Cell Data Extraction
+Extracts data for each cell. 
+#### Get data for just one blob channel (simplest)
+You will need to edit the first few lines to reflect the directory path that contains your data ("extractionDir"), what you would like your file to be called ("eid"), a unique identifier for your experiment ("identifier"), and your node names ("blobNode1" and "intensity1fromBlob1"). In all of these cases, you should edit the text within the ''.
+```
+%% extract data to
+%% edit below to the directory that your data is in
+extractionDir = '/Users/kaalexa/Desktop/p21cy5_HMGA1tmr/dmso';
+ 
+% This is what the file will be called
+eid = 'cellSpeckleData_dmso';
+identifier = 'dmso';
+    
+%blob node names, edit accordingly
+blobNode1 = {'gfp:Blob'};
+intensity1fromBlob1 = {'gfp:IntensitiesFromGfpBlob'};
 
-Coming soon! 
+%pixel size
+pixel = 0.13;
+ 
+tools = improc2.launchImageObjectTools;
+outName = strcat(strcat(extractionDir, char(eid)), '.txt');
+fileID = fopen(outName,'w');
+ 
+%this will be what your header columns are called
+fprintf(fileID, 'arrayNumber\t');
+fprintf(fileID, 'objectNumber\t');
+fprintf(fileID, 'numBlobs1\t');
+fprintf(fileID, 'areaBlob1\t');
+fprintf(fileID, 'perimeterBlob1\t');
+fprintf(fileID, 'medianIntensity1From1\t');
+fprintf(fileID, 'normIntensity1From1\t');
+fprintf(fileID, 'medianExtent1\t');
+fprintf(fileID, 'medianEccentricity1\t');
+fprintf(fileID, 'nuclearArea\t');
+fprintf(fileID, 'identifier\t');
+fprintf(fileID, '\n');
+ 
+%this while loop goes through each cell one at a time
+while tools.iterator.continueIteration
+    % take only objects that have 'isGood' box checked
+    if (~tools.annotations.getValue('isGood'))
+        tools.iterator.goToNextObject;
+        continue;
+    end
+    % take only objects that have 'areBlobsGood' box checked
+    if (~tools.annotations.getValue('areBlobsGood'))
+        tools.iterator.goToNextObject();
+        continue;
+    end
+    
+    % getting the data
+    arrayNumber = tools.navigator.currentArrayNum();
+    objectNumber = tools.navigator.currentObjNum();     
+    numBlobs1 = tools.objectHandle.getData(blobNode1).numberOfBlobs;
+    totalBlobArea1 = tools.objectHandle.getData(blobNode1).totalBlobArea.*pixel;
+    totalBlobPerim1 = tools.objectHandle.getData(blobNode1).totalBlobPerimeter.*pixel;
+    medianIntensity1fromBlob1 = tools.objectHandle.getData(intensity1fromBlob1).totalBlobMedianIntensity;
+    medianIntensity1fromNotBlob1 = tools.objectHandle.getData(intensity1fromBlob1).nuclearNotBlobMedianIntensities;
+    normIntensity1fromBlob1 = medianIntensity1fromBlob1/medianIntensity1fromNotBlob1;
+    extents1 = tools.objectHandle.getData(blobNode1).blobExtents;
+    medianExtents1 = median(extents1);
+    eccentricities1 = tools.objectHandle.getData(blobNode1).blobEccentricities;
+    medianEccentricities1 = median(eccentricities1);
+    nucleusArea = tools.objectHandle.getData(blobNode1).nucleusArea.*pixel;
+    
+    % printing the data
+    fprintf(fileID, '%d\t', arrayNumber); 
+    fprintf(fileID, '%d\t', objectNumber); 
+    fprintf(fileID, '%d\t', numBlobs1); 
+    fprintf(fileID, '%f\t', totalBlobArea1); 
+    fprintf(fileID, '%f\t', totalBlobPerim1); 
+    fprintf(fileID, '%f\t', medianIntensity1fromBlob1); 
+    fprintf(fileID, '%f\t', normIntensity1fromBlob1); 
+    fprintf(fileID, '%f\t', medianExtents1); 
+    fprintf(fileID, '%f\t', medianEccentricities1); 
+    fprintf(fileID, '%d\t', nucleusArea); 
+    fprintf(fileID, '%s\t', identifier);
+    fprintf(fileID, '\n');
+    tools.iterator.goToNextObject()
+end
+fclose(fileID);
+```
 
-### Blob Data Extraction
 
-Coming soon! 
+## Blob Data Extraction
+Extracts data for each blob.
+
+## Transcription Site Data Extraction
+Extracts data for each transcription site. 
