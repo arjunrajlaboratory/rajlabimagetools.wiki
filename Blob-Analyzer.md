@@ -6,7 +6,7 @@ blobAnalyzer was developed by [Allison Cote](allisoncote.com) and Kate Alexander
   
 Software Requirements: 
 * Software was developed in MATLAB 2018b
-* Requires two MATLAB addons: Computer vision and image processing toolbox 
+* Requires MATLAB addons: Computer vision, image processing toolbox, antennae toolbox, Statistics and Machine Learning toolbox 
 * Requires the most recent installation of [rajlabimage tools](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/Installation). 
 
 # Setting Up Your Image Data
