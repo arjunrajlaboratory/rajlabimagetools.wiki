@@ -1,7 +1,7 @@
 [TOC]
 
 # Introduction
-This guide will quickly detail the steps needed to perform SNP-FISH colocalization. You can download a sample data set to play with here: [SNP FISH Example Data](https://github.com/arjunrajlaboratory/snpfish_worked_example/downloads)
+This guide will quickly detail the steps needed to perform SNP-FISH colocalization. You can download a sample data set to play with here: [SNP FISH Example Data](https://github.com/arjunrajlaboratory/SNPFISH_Worked_Example)
 
 1) First, segment and threshold your images as typical. See [Worked Example.](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample)
 
