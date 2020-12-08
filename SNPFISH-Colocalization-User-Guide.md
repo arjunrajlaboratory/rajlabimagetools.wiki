@@ -174,7 +174,7 @@ Now identify the SNPColocalizer class node name that you want to inspect. For ex
 
 ```
 
-snpNode = 'snpColocF';
+snpNode = 'snpColocF'; % change 'snpColocF' to 'snpColoc' if you ran the code exactly as above or to the name of your data's SNPColocalizer node label
 SNPspotInspector(objectHandle, 15, snpNode) % the middle arg is the z plane initially displayed. (It shouldn't be greater than the height of the stack.)
 
 ```
