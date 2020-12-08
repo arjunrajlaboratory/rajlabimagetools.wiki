@@ -93,8 +93,8 @@ improc2.processing.updateAll()
 %% Perform SNP Colocalization
 
 dataAdder = improc2.processing.DataAdder();
-dataAdder.addDataToObject(improc2.nodeProcs.SNPColocalizerData(snpMap, ...
-    'finalDistance', 1.5, 'initialDistance', 3.0), snpMap.channels, 'snpColoc');
+dataAdder.addDataToObject(improc2.nodeProcs.SNPColocalizer(snpMap, ...
+    'zAllow', 3), snpMap.channels, 'snpColoc');
 dataAdder.repeatForAllObjectsAndQuit();
 
 improc2.processing.updateAll();
