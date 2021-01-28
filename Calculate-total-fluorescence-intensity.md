@@ -1,7 +1,7 @@
-# Worked example: calculate total fluorescence intensity across a cell for a particular channel
+# Worked example: Calculate total fluorescence intensity across a cell for a particular channel
 Not a particularly good example (like, I wouldn't use total fluorescence intensity to calculate fluorescence intensity for RNA FISH data), but whatever, you get the point.
 
-Step 1: Run the rajlabimagetools worked example to get some data and do the basic first step data processing.
+Step 1: Run the [rajlabimagetools worked example](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/workedExample) to get some data and do the basic first step data processing.
 
 Step 2: Add the processor that calculates total fluorescence intensity to the image objects.
 `dataAdder = improc2.processing.DataAdder();
