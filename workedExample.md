@@ -155,4 +155,4 @@ In order to visualize the spots you called on a plane by plane basis, you can us
 ```
 ![spotInspector.png](https://bitbucket.org/repo/gRe7Bo/images/1650524954-spotInspector.png)
 
-This concludes this worked example.
+This concludes this worked example. If you want to calculate total fluorescence intensity from here, go [here](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/Calculate-total-fluorescence-intensity).
