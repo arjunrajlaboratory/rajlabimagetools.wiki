@@ -44,6 +44,8 @@ $ git pull https://github.com/arjunrajlaboratory/rajlabimagetools.git
 
 * [Semi-manual measurement of distance from transcription site to speckle](https://github.com/katealexander/distanceToSpeckle-semiManual)
 
+* [Calculate total fluorescence intensity](https://github.com/arjunrajlaboratory/rajlabimagetools/wiki/Calculate-total-fluorescence-intensity)
+
 # Compatibility
 
 If you created image objects with the version of rajlabimagetools existing prior to May 15th, 2014, they used a different underlying data structure. Go to the [compatibility repository](https://github.com/arjunrajlaboratory/imagetoolscompatibility/wiki/Home) and follow the instructions to convert any saved data that uses the older image object.
